@@ -295,12 +295,24 @@ async function playChoice(node) {
  * choices }): after Kant's reply, those questions are asked next, and so on.
  * A choice with no follow-up ends the round.
  */
+/** A copy of `list` in random order (Fisher–Yates). */
+function shuffled(list) {
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
 async function askChoices(node, set, depth) {
+  // Shown in a fresh random order each time, so the best answer isn't always number 1.
+  const shown = shuffled(set.choices);
   const idx = await ui.choose(
-    set.choices.map(c => ({ text: interp(c.text) })),
+    shown.map(c => ({ text: interp(c.text) })),
     { prompt: interp(set.prompt ?? (depth ? 'Follow up.' : node.prompt ?? '')) },
   );
-  const choice = set.choices[idx];
+  const choice = shown[idx];
 
   // Reply variant is chosen from the meter *before* this question lands,
   // so it reflects how well the player has been probing so far.
@@ -432,15 +444,16 @@ async function playEvidence(node) {
   const maxTries = 1 + (node.retries ?? 1);
   const stamps = { correct: 'EXPOSED', wrong: 'IRRELEVANT', ...script.meta.evidenceStamps };
 
+  const exhibits = shuffled(node.exhibits); // same order on the retry, so cards don't jump
   for (let attempt = 1; attempt <= maxTries; attempt++) {
     const prompt = attempt === 1 ? node.prompt : node.retryPrompt ?? node.prompt;
     if (attempt > 1) await switchScene(node.scene);
     audio.play('rustle');
     const idx = await ui.pickExhibit(
-      node.exhibits.map(id => ({ ...exhibitView(id), disabled: tried.has(id) })),
+      exhibits.map(id => ({ ...exhibitView(id), disabled: tried.has(id) })),
       { prompt: interp(prompt ?? '') },
     );
-    const id = node.exhibits[idx];
+    const id = exhibits[idx];
     tried.add(id);
     const ex = script.exhibits[id];
     const correct = id === node.correct;
