@@ -96,11 +96,11 @@
       "scene": "chambers",
       "speaker": "nietzsche",
       "lines": [
-        "[PLACEHOLDER Nietzsche: greets {name}; tomorrow we cross-examine Kant]",
-        "[PLACEHOLDER Nietzsche: section 187 of my book, Beyond Good and Evil: moralities are a sign-language of the affects]",
+        "Come in {name}, and mind the books. Tomorrow you will cross-examine Immanuel Kant, who says one moral law binds everybody.",
+        "Read section 187 of my book, Beyond Good and Evil, tonight. Moralities are a sign-language of their creator. Some justify the man who made them, and some calm him down.",
         {
           "speaker": "nietzsche",
-          "text": "[PLACEHOLDER Nietzsche: don't ask whether the rule is true; ask what it says about the man]",
+          "text": "Remember, don’t argue about whether his rule is true. He enjoys that. Ask what it tells us about the man who needs it.",
           "expression": "scheming"
         }
       ],
@@ -112,31 +112,31 @@
       "scene": "chambers",
       "speaker": "nietzsche",
       "lines": [
-        "[PLACEHOLDER Nietzsche: practise on me. Which question would you ask a man who says 'never lie'?]"
+        "Practise on me. I’m a respectable gentleman and I say it is never acceptable to lie. What do you ask?"
       ],
       "prompt": "Pick a question. (Practice: this one does not move the meter.)",
       "choices": [
         {
-          "text": "[PLACEHOLDER obvious MOTIVE question]",
+          "text": "Why does it matter so much to you?",
           "tag": "motive",
           "delta": 0,
           "reply": {
             "any": [
-              "[PLACEHOLDER Nietzsche: yes, that is the method]"
+              "Good work. Now I am forced to talk about myself. Do that to Kant."
             ]
           },
-          "review": "[PLACEHOLDER note: right instinct]"
+          "review": "You went straight for the man. I was pleased."
         },
         {
-          "text": "[PLACEHOLDER obvious LOGIC question]",
+          "text": "What if a lie would save a life?",
           "tag": "logic",
           "delta": 0,
           "reply": {
             "any": [
-              "[PLACEHOLDER Nietzsche: true, but irrelevant. Ask about the man]"
+              "A fair point, and Kant has an essay prepared to answer it. Ask why he wants the rule."
             ]
           },
-          "review": "[PLACEHOLDER note: refuting is not exposing]"
+          "review": "A decent objection, but we learnt nothing about the man."
         }
       ],
       "next": "chambers_outro"
@@ -146,7 +146,7 @@
       "scene": "chambers",
       "speaker": "nietzsche",
       "lines": [
-        "[PLACEHOLDER Nietzsche: I will whisper from the gallery. Watch the meter.]"
+        "I’ll be whispering from the gallery. Watch the meter: it climbs fastest when he gives himself away."
       ],
       "next": "court_open"
     },
@@ -157,7 +157,7 @@
       "lines": [
         {
           "speaker": "judge",
-          "text": "[PLACEHOLDER Judge: opens The People v. the Categorical Imperative; the People enter Exhibit A]",
+          "text": "Order in the court! This is The People v. The Categorical Imperative. The People enter Exhibit A, a memo from the Ford Motor Company.",
           "sfx": "gavel"
         }
       ],
@@ -169,7 +169,7 @@
       "speaker": "judge",
       "show": "pinto_memo",
       "lines": [
-        "[PLACEHOLDER Judge: the 1973 memo priced a death at ~$200,725. May a human life be given a price?]"
+        "In 1973 this memo priced a death at $200,725. May a human life be given a price? Our witness says he has a law about that."
       ],
       "next": "kant_sworn"
     },
@@ -181,9 +181,9 @@
       "lines": [
         {
           "speaker": "clerk",
-          "text": "[PLACEHOLDER Clerk: swears in Immanuel Kant]"
+          "text": "Immanuel Kant, do you swear to tell the truth, the whole truth and nothing but the truth?"
         },
-        "[PLACEHOLDER Kant: checks pocket watch, states the rule: humanity has dignity, not a price, because what has a price can be replaced]"
+        "Always, I can never lie! What has a price can be replaced. Humanity has dignity, it cannot be treated like any common object."
       ],
       "next": "round1"
     },
@@ -194,60 +194,60 @@
       "speaker": "kant",
       "expression": "lecturing",
       "lines": [
-        "[PLACEHOLDER Kant: invites questions, very sure of himself]"
+        "You may ask me about my law. Enjoy this privilege."
       ],
       "choices": [
         {
-          "text": "[PLACEHOLDER MOTIVE question about his upbringing]",
+          "text": "Who first taught you to obey a rule?",
           "tag": "motive",
           "delta": 6,
           "reply": {
             "any": [
-              "[PLACEHOLDER Kant: admits his Pietist mother and the Collegium Fridericianum shaped him, but deflects]"
+              "My mother was a Pietist. The school I attended, the Collegium Fridericianum, was also Pietist. They shaped me at first I suppose, but reason did the rest."
             ]
           },
-          "aside": "[PLACEHOLDER Nietzsche whisper: good, the man appears. Press him.]",
-          "review": "[PLACEHOLDER note: asked where the rule came from in him]",
+          "aside": "Good, he has brought his mother into it. Keep going.",
+          "review": "You asked how the rule got into him.",
           "followUp": {
             "prompt": "Follow up.",
             "choices": [
               {
-                "text": "[PLACEHOLDER MOTIVE follow-up: what did that schooling reward?]",
+                "text": "What did that school praise a child for?",
                 "tag": "motive",
                 "delta": 6,
                 "reply": {
                   "any": [
-                    "[PLACEHOLDER Kant: obedience was rewarded; he says it like a virtue]"
+                    "Doing as I was told of course! I was praised often."
                   ]
                 },
-                "aside": "[PLACEHOLDER Nietzsche whisper: there. Obedience, rewarded.]",
-                "review": "[PLACEHOLDER note: linked the rule to a learned need to obey]"
+                "aside": "He’s still proud of it!",
+                "review": "At a young age he learnt that obedience made him worth something."
               },
               {
-                "text": "[PLACEHOLDER LOGIC follow-up: but the argument stands on its own]",
+                "text": "Doesn’t your argument stand regardless of your childhood?",
                 "tag": "logic",
                 "delta": 2,
                 "reply": {
                   "any": [
-                    "[PLACEHOLDER Kant, relieved: exactly, the argument is independent of my mother]"
+                    "Thank you! It would be just as sound if wolves had raised me (provided that they were rational of course)!"
                   ]
                 },
-                "review": "[PLACEHOLDER note: let him separate the rule from the man]"
+                "review": "You let him separate the rule from himself."
               }
             ]
           }
         },
         {
-          "text": "[PLACEHOLDER LOGIC question: universalisability test]",
+          "text": "How do you test whether a rule is moral?",
           "tag": "logic",
           "delta": 5,
           "reply": {
             "any": [
-              "[PLACEHOLDER Kant: delighted to explain the formula]"
+              "Gladly! Take a maxim and ask whether you could apply it as a law for everyone. I have brought nine examples."
             ]
           },
-          "aside": "[PLACEHOLDER Nietzsche mutters: you gave him a lectern]",
-          "review": "[PLACEHOLDER note: argued the logic]"
+          "aside": "Nine! You’ve given him a lecture hall!",
+          "review": "You asked about the test, he enjoyed answering an easy question."
         }
       ],
       "next": "round2"
@@ -259,63 +259,63 @@
       "speaker": "kant",
       "expression": "indignant",
       "lines": [
-        "[PLACEHOLDER Kant: feelings are not admissible in a court of reason]"
+        "Counsel wishes to discuss petty feelings in a court of reason! I would sooner discuss my laundry, or the weather! This is a disgrace!"
       ],
       "choices": [
         {
-          "text": "[PLACEHOLDER MOTIVE question: the clockwork daily walk]",
+          "text": "Why is your famous daily walk never a minute late?",
           "tag": "motive",
           "delta": 6,
           "reply": {
             "any": [
-              "[PLACEHOLDER Kant: boasts that neighbours set their clocks by him (legend); the order calms him]"
+              "They say my neighbours set their clocks by me. I like an orderly day. It calms me."
             ]
           },
-          "aside": "[PLACEHOLDER Nietzsche whisper: a morality that calms its creator]",
-          "review": "[PLACEHOLDER note: found the temperament behind the rule]",
+          "aside": "Exactly! Some moralities calm the man who made them.",
+          "review": "You asked about his walk and found his temperament.",
           "followUp": {
             "prompt": "Follow up.",
             "choices": [
               {
-                "text": "[PLACEHOLDER MOTIVE follow-up: so the rule protects you from disorder?]",
+                "text": "Does your moral law keep disorder away too?",
                 "tag": "motive",
                 "delta": 6,
                 "reply": {
                   "any": [
                     {
-                      "text": "[PLACEHOLDER Kant: an angry half-admission]",
+                      "text": "What an outrageous question! Naturally one sleeps better when everything is governed by law. Who wouldn’t!",
                       "expression": "indignant"
                     }
                   ]
                 },
-                "aside": "[PLACEHOLDER Nietzsche whisper: the rule as a sedative]",
-                "review": "[PLACEHOLDER note: tied the rule to calming himself]"
+                "aside": "Most people read a novel before night. He reads the categorical imperative!",
+                "review": "He admitted that the law helps his peace of mind."
               },
               {
-                "text": "[PLACEHOLDER LOGIC follow-up: is a habit a moral duty?]",
+                "text": "Do you think your walk is a moral duty?",
                 "tag": "logic",
                 "delta": 2,
                 "reply": {
                   "any": [
-                    "[PLACEHOLDER Kant: of course not; lectures on the difference]"
+                    "Of course not. One slides into a habit, but one does duty out of respect for the law."
                   ]
                 },
-                "review": "[PLACEHOLDER note: let him lecture]"
+                "review": "You let him lecture. He had been talking about himself."
               }
             ]
           }
         },
         {
-          "text": "[PLACEHOLDER LOGIC question: inconsistency between the formulas]",
+          "text": "Are you sure your versions of the law agree?",
           "tag": "logic",
           "delta": 5,
           "reply": {
             "any": [
-              "[PLACEHOLDER Kant: they are one law seen three ways. Next.]"
+              "They are one law seen from the three sides, as I explained in 1785. Next."
             ]
           },
-          "aside": "[PLACEHOLDER Nietzsche mutters: scholarship, not cross-examination]",
-          "review": "[PLACEHOLDER note: argued the formulas]"
+          "aside": "You’d get a doctorate for that. I wanted a confession.",
+          "review": "You compared the formulas, and he sent you a book."
         }
       ],
       "next": "slip1"
