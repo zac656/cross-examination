@@ -503,6 +503,7 @@ const players = {
 async function playthrough() {
   state.meter = 0;
   state.transcript = [];
+  ui.resetHistory();
   view.kantShownLevel = 0;
   view.wigSlipUntil = 0;
   ui.setMeter(0);

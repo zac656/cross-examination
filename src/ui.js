@@ -39,6 +39,7 @@ const el = {
   speaker: $('.speaker'),
   text: $('.text'),
   advance: $('.advance'),
+  back: $('.back'),
   title: $('#title-screen'),
   titleForm: $('#title-form'),
   nameInput: $('#name-input'),
@@ -121,9 +122,17 @@ el.settings.addEventListener('keydown', e => {
 
 el.dialogue.addEventListener('click', e => {
   if (e.target.closest('.term')) return; // clicking a term shows its definition, doesn't advance
-  advanceHandler?.();
+  if (e.target.closest('.back')) return;
+  advance();
 });
-el.stage.addEventListener('click', () => advanceHandler?.());
+el.stage.addEventListener('click', () => advance());
+el.back.addEventListener('click', e => { e.stopPropagation(); reviewBack(); });
+
+/** Continue: while re-reading, step forward through the history instead. */
+function advance() {
+  if (reviewIndex !== null) reviewForward();
+  else advanceHandler?.();
+}
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
@@ -133,17 +142,23 @@ document.addEventListener('keydown', e => {
   }
   if (settingsOpen()) return;
   if (e.target === el.nameInput) return;
+  // ← re-reads earlier lines, → steps forward again (not inside the slip record, which uses arrows)
+  if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.target.closest?.('#testimony')) {
+    if (e.key === 'ArrowLeft' && !el.dialogue.hidden) { e.preventDefault(); reviewBack(); return; }
+    if (e.key === 'ArrowRight' && reviewIndex !== null) { e.preventDefault(); reviewForward(); return; }
+  }
   if (pickHandler && /^[1-9]$/.test(e.key)) {
+    exitReview();
     e.preventDefault();
     pickHandler(Number(e.key) - 1);
     return;
   }
-  if (advanceHandler && (e.key === ' ' || e.key === 'Enter')) {
-    // let Enter/Space work normally on other buttons (e.g. Sound, Settings)
+  if ((advanceHandler || reviewIndex !== null) && (e.key === ' ' || e.key === 'Enter')) {
+    // let Enter/Space work normally on other buttons (e.g. Sound, Settings, choices)
     if (e.target instanceof HTMLButtonElement && e.target !== el.advance) return;
     e.preventDefault();
     if (e.repeat) return; // holding the key shouldn't skip lines
-    advanceHandler();
+    advance();
   }
 });
 
@@ -431,6 +446,65 @@ function buildLine(text) {
   });
 }
 
+// ---------- Re-reading earlier lines (back arrow) ----------
+// Read-only: going back never undoes a choice or changes the meter.
+
+let history = [];        // every line shown this playthrough
+let reviewIndex = null;  // index into history while re-reading, else null
+let finishTyping = null; // completes the line currently typing out
+
+function renderStatic(entry) {
+  el.dialogue.classList.toggle('aside', entry.aside);
+  el.dialogue.dataset.speaker = entry.speaker;
+  el.speaker.textContent = entry.aside ? `${entry.name}, whispering` : entry.name;
+  el.portrait.innerHTML = entry.portrait;
+  el.text.replaceChildren(...buildLine(entry.text).map(p => { p.span.textContent = p.full; return p.span; }));
+}
+
+function updateBack() {
+  el.back.disabled = (reviewIndex ?? history.length - 1) <= 0;
+}
+
+function reviewBack() {
+  if (settingsOpen() || el.dialogue.hidden) return;
+  const from = reviewIndex ?? history.length - 1;
+  if (from <= 0) return;
+  finishTyping?.();
+  hideTooltip();
+  reviewIndex = from - 1;
+  renderStatic(history[reviewIndex]);
+  el.dialogue.classList.add('reviewing');
+  el.dialogue.dataset.review = `Re-reading ${reviewIndex + 1} of ${history.length} · → or click to go forward`;
+  updateBack();
+}
+
+function reviewForward() {
+  if (reviewIndex === null) return;
+  hideTooltip();
+  reviewIndex += 1;
+  if (reviewIndex >= history.length - 1) { exitReview(); return; }
+  renderStatic(history[reviewIndex]);
+  el.dialogue.dataset.review = `Re-reading ${reviewIndex + 1} of ${history.length} · → or click to go forward`;
+  updateBack();
+}
+
+/** Back to the live line, exactly as it was. */
+function exitReview() {
+  if (reviewIndex === null) return;
+  reviewIndex = null;
+  el.dialogue.classList.remove('reviewing');
+  if (history.length) renderStatic(history[history.length - 1]);
+  updateBack();
+}
+
+/** Forget the history (new playthrough). */
+export function resetHistory() {
+  history = [];
+  reviewIndex = null;
+  el.dialogue.classList.remove('reviewing');
+  updateBack();
+}
+
 /**
  * Show one line. Resolves when the player advances past it.
  * Click / Space / Enter while typing completes the line instantly.
@@ -439,6 +513,10 @@ function buildLine(text) {
 export function say({ speaker = '', name = '', text = '', aside = false, portrait = '' }) {
   hideChoices();
   hideTooltip();
+  reviewIndex = null;
+  el.dialogue.classList.remove('reviewing');
+  history.push({ speaker, name, text, aside, portrait });
+  updateBack();
   el.dialogue.hidden = false;
   el.dialogue.classList.remove('dim', 'done');
   el.dialogue.classList.toggle('aside', aside);
@@ -466,12 +544,14 @@ export function say({ speaker = '', name = '', text = '', aside = false, portrai
     };
 
     const finish = () => {
+      finishTyping = null;
       clearInterval(timer);
       render(total);
       done = true;
       el.dialogue.classList.add('done');
     };
 
+    finishTyping = finish;
     if (charMs <= 0 || !total) {
       finish();
     } else {
@@ -545,6 +625,7 @@ export function choose(options, { prompt = '' } = {}) {
   return new Promise(resolve => {
     const pick = i => {
       if (i < 0 || i >= options.length) return;
+      exitReview();
       pickHandler = null;
       hideChoices();
       resolve(i);
