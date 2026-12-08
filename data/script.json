@@ -1,0 +1,645 @@
+{
+  "meta": {
+    "title": "Cross-Examination",
+    "case": "The People v. the Categorical Imperative",
+    "start": "chambers_intro",
+    "tiers": [
+      {
+        "id": "confession",
+        "name": "A Confession",
+        "min": 80
+      },
+      {
+        "id": "symptom",
+        "name": "A Symptom",
+        "min": 55
+      },
+      {
+        "id": "error",
+        "name": "An Error",
+        "min": 30
+      },
+      {
+        "id": "law",
+        "name": "Universal Law",
+        "min": 0
+      }
+    ],
+    "bands": {
+      "mid": 30,
+      "high": 60
+    },
+    "evidenceStamps": {
+      "correct": "EXPOSED",
+      "wrong": "IRRELEVANT"
+    },
+    "speakers": {
+      "nietzsche": "Nietzsche",
+      "kant": "Kant",
+      "judge": "The Judge",
+      "clerk": "Clerk",
+      "foreperson": "Foreperson",
+      "narrator": ""
+    },
+    "scenes": {
+      "chambers": "Nietzsche's chambers",
+      "court": "Courtroom (wide shot)",
+      "stand": "Witness stand (close-up)",
+      "evidence": "Evidence screen",
+      "jury": "Jury box"
+    },
+    "kantThresholds": [
+      25,
+      50,
+      75
+    ],
+    "slipStamps": {
+      "correct": "SLIP!",
+      "wrong": "NO"
+    }
+  },
+  "exhibits": {
+    "pinto_memo": {
+      "title": "Exhibit A: Ford Pinto cost-benefit memo (1973)",
+      "caption": "[PLACEHOLDER caption: ~$200,725 per fatality]",
+      "tag": "logic",
+      "review": "[PLACEHOLDER Nietzsche note: why the Pinto memo is the trigger, not the evidence against Kant]"
+    },
+    "venn": {
+      "title": "Venn diagram: What Reason Commands / What Kant Prefers",
+      "caption": "[PLACEHOLDER caption: the two circles almost overlap]",
+      "tag": "motive",
+      "review": "[PLACEHOLDER Nietzsche note: the rule and the man's preferences coincide]"
+    },
+    "duty_hymn": {
+      "title": "\"Duty! Thou sublime and mighty name\" (Critique of Practical Reason)",
+      "caption": "[PLACEHOLDER caption: passion where pure reason should be]",
+      "tag": "motive",
+      "review": "[PLACEHOLDER Nietzsche note: a hymn is an affect, not a deduction]"
+    },
+    "murderer_door": {
+      "title": "The murderer at the door (1797 essay on lying)",
+      "caption": "[PLACEHOLDER caption: decoy, a logic attack]",
+      "tag": "logic",
+      "review": "[PLACEHOLDER Nietzsche note: good philosophy, wrong question]"
+    },
+    "formula_table": {
+      "title": "Table: the formulas of the categorical imperative compared",
+      "caption": "[PLACEHOLDER caption: decoy, alleged inconsistency]",
+      "tag": "logic",
+      "review": "[PLACEHOLDER Nietzsche note: a refuted rule can still be believed]"
+    }
+  },
+  "nodes": [
+    {
+      "id": "chambers_intro",
+      "scene": "chambers",
+      "speaker": "nietzsche",
+      "lines": [
+        "[PLACEHOLDER Nietzsche: greets {name}; tomorrow we cross-examine Kant]",
+        "[PLACEHOLDER Nietzsche: section 187 of my book, Beyond Good and Evil: moralities are a sign-language of the affects]",
+        {
+          "speaker": "nietzsche",
+          "text": "[PLACEHOLDER Nietzsche: don't ask whether the rule is true; ask what it says about the man]",
+          "expression": "scheming"
+        }
+      ],
+      "next": "chambers_tutorial"
+    },
+    {
+      "id": "chambers_tutorial",
+      "label": "Tutorial",
+      "scene": "chambers",
+      "speaker": "nietzsche",
+      "lines": [
+        "[PLACEHOLDER Nietzsche: practise on me. Which question would you ask a man who says 'never lie'?]"
+      ],
+      "prompt": "Pick a question. (Practice: this one does not move the meter.)",
+      "choices": [
+        {
+          "text": "[PLACEHOLDER obvious MOTIVE question]",
+          "tag": "motive",
+          "delta": 0,
+          "reply": {
+            "any": [
+              "[PLACEHOLDER Nietzsche: yes, that is the method]"
+            ]
+          },
+          "review": "[PLACEHOLDER note: right instinct]"
+        },
+        {
+          "text": "[PLACEHOLDER obvious LOGIC question]",
+          "tag": "logic",
+          "delta": 0,
+          "reply": {
+            "any": [
+              "[PLACEHOLDER Nietzsche: true, but irrelevant. Ask about the man]"
+            ]
+          },
+          "review": "[PLACEHOLDER note: refuting is not exposing]"
+        }
+      ],
+      "next": "chambers_outro"
+    },
+    {
+      "id": "chambers_outro",
+      "scene": "chambers",
+      "speaker": "nietzsche",
+      "lines": [
+        "[PLACEHOLDER Nietzsche: I will whisper from the gallery. Watch the meter.]"
+      ],
+      "next": "court_open"
+    },
+    {
+      "id": "court_open",
+      "scene": "court",
+      "speaker": "judge",
+      "lines": [
+        {
+          "speaker": "judge",
+          "text": "[PLACEHOLDER Judge: opens The People v. the Categorical Imperative; the People enter Exhibit A]",
+          "sfx": "gavel"
+        }
+      ],
+      "next": "exhibit_a"
+    },
+    {
+      "id": "exhibit_a",
+      "scene": "evidence",
+      "speaker": "judge",
+      "show": "pinto_memo",
+      "lines": [
+        "[PLACEHOLDER Judge: the 1973 memo priced a death at ~$200,725. May a human life be given a price?]"
+      ],
+      "next": "kant_sworn"
+    },
+    {
+      "id": "kant_sworn",
+      "scene": "stand",
+      "speaker": "kant",
+      "expression": "smug",
+      "lines": [
+        {
+          "speaker": "clerk",
+          "text": "[PLACEHOLDER Clerk: swears in Immanuel Kant]"
+        },
+        "[PLACEHOLDER Kant: checks pocket watch, states the rule: humanity has dignity, not a price, because what has a price can be replaced]"
+      ],
+      "next": "round1"
+    },
+    {
+      "id": "round1",
+      "label": "Round 1: Why this rule?",
+      "scene": "stand",
+      "speaker": "kant",
+      "expression": "lecturing",
+      "lines": [
+        "[PLACEHOLDER Kant: invites questions, very sure of himself]"
+      ],
+      "choices": [
+        {
+          "text": "[PLACEHOLDER MOTIVE question about his upbringing]",
+          "tag": "motive",
+          "delta": 6,
+          "reply": {
+            "any": [
+              "[PLACEHOLDER Kant: admits his Pietist mother and the Collegium Fridericianum shaped him, but deflects]"
+            ]
+          },
+          "aside": "[PLACEHOLDER Nietzsche whisper: good, the man appears. Press him.]",
+          "review": "[PLACEHOLDER note: asked where the rule came from in him]",
+          "followUp": {
+            "prompt": "Follow up.",
+            "choices": [
+              {
+                "text": "[PLACEHOLDER MOTIVE follow-up: what did that schooling reward?]",
+                "tag": "motive",
+                "delta": 6,
+                "reply": {
+                  "any": [
+                    "[PLACEHOLDER Kant: obedience was rewarded; he says it like a virtue]"
+                  ]
+                },
+                "aside": "[PLACEHOLDER Nietzsche whisper: there. Obedience, rewarded.]",
+                "review": "[PLACEHOLDER note: linked the rule to a learned need to obey]"
+              },
+              {
+                "text": "[PLACEHOLDER LOGIC follow-up: but the argument stands on its own]",
+                "tag": "logic",
+                "delta": 2,
+                "reply": {
+                  "any": [
+                    "[PLACEHOLDER Kant, relieved: exactly, the argument is independent of my mother]"
+                  ]
+                },
+                "review": "[PLACEHOLDER note: let him separate the rule from the man]"
+              }
+            ]
+          }
+        },
+        {
+          "text": "[PLACEHOLDER LOGIC question: universalisability test]",
+          "tag": "logic",
+          "delta": 5,
+          "reply": {
+            "any": [
+              "[PLACEHOLDER Kant: delighted to explain the formula]"
+            ]
+          },
+          "aside": "[PLACEHOLDER Nietzsche mutters: you gave him a lectern]",
+          "review": "[PLACEHOLDER note: argued the logic]"
+        }
+      ],
+      "next": "round2"
+    },
+    {
+      "id": "round2",
+      "label": "Round 2: How does it feel?",
+      "scene": "stand",
+      "speaker": "kant",
+      "expression": "indignant",
+      "lines": [
+        "[PLACEHOLDER Kant: feelings are not admissible in a court of reason]"
+      ],
+      "choices": [
+        {
+          "text": "[PLACEHOLDER MOTIVE question: the clockwork daily walk]",
+          "tag": "motive",
+          "delta": 6,
+          "reply": {
+            "any": [
+              "[PLACEHOLDER Kant: boasts that neighbours set their clocks by him (legend); the order calms him]"
+            ]
+          },
+          "aside": "[PLACEHOLDER Nietzsche whisper: a morality that calms its creator]",
+          "review": "[PLACEHOLDER note: found the temperament behind the rule]",
+          "followUp": {
+            "prompt": "Follow up.",
+            "choices": [
+              {
+                "text": "[PLACEHOLDER MOTIVE follow-up: so the rule protects you from disorder?]",
+                "tag": "motive",
+                "delta": 6,
+                "reply": {
+                  "any": [
+                    {
+                      "text": "[PLACEHOLDER Kant: an angry half-admission]",
+                      "expression": "indignant"
+                    }
+                  ]
+                },
+                "aside": "[PLACEHOLDER Nietzsche whisper: the rule as a sedative]",
+                "review": "[PLACEHOLDER note: tied the rule to calming himself]"
+              },
+              {
+                "text": "[PLACEHOLDER LOGIC follow-up: is a habit a moral duty?]",
+                "tag": "logic",
+                "delta": 2,
+                "reply": {
+                  "any": [
+                    "[PLACEHOLDER Kant: of course not; lectures on the difference]"
+                  ]
+                },
+                "review": "[PLACEHOLDER note: let him lecture]"
+              }
+            ]
+          }
+        },
+        {
+          "text": "[PLACEHOLDER LOGIC question: inconsistency between the formulas]",
+          "tag": "logic",
+          "delta": 5,
+          "reply": {
+            "any": [
+              "[PLACEHOLDER Kant: they are one law seen three ways. Next.]"
+            ]
+          },
+          "aside": "[PLACEHOLDER Nietzsche mutters: scholarship, not cross-examination]",
+          "review": "[PLACEHOLDER note: argued the formulas]"
+        }
+      ],
+      "next": "slip1"
+    },
+    {
+      "id": "slip1",
+      "type": "slip",
+      "label": "Spot the slip: a day in Königsberg",
+      "scene": "stand",
+      "speaker": "judge",
+      "title": "Testimony of Immanuel Kant: on his day",
+      "prompt": "Click the phrase where the man shows through the rule.",
+      "testimony": [
+        "[PLACEHOLDER statement 1 neutral clause], [PLACEHOLDER neutral clause].",
+        "[PLACEHOLDER statement 2 neutral clause]; {{[PLACEHOLDER SLIP: the phrase where a feeling shows such as comfort in order]}}."
+      ],
+      "deltaCorrect": 8,
+      "deltaRetry": 4,
+      "deltaWrong": -3,
+      "retries": 1,
+      "onCorrect": {
+        "lines": [
+          {
+            "text": "[PLACEHOLDER Kant: caught; tries to take the phrase back]",
+            "expression": "indignant"
+          }
+        ],
+        "aside": "[PLACEHOLDER Nietzsche whisper: the sign-language of the affects, in his own words]"
+      },
+      "onWrong": {
+        "lines": [
+          {
+            "text": "[PLACEHOLDER Kant: smug; that phrase is merely accurate]",
+            "expression": "smug"
+          }
+        ]
+      },
+      "onFail": {
+        "lines": [
+          {
+            "speaker": "nietzsche",
+            "text": "[PLACEHOLDER Nietzsche: points out the highlighted phrase and why it gives him away]"
+          }
+        ]
+      },
+      "review": "[PLACEHOLDER note: what the slip shows about him]",
+      "next": "evidence1"
+    },
+    {
+      "id": "evidence1",
+      "label": "Round 3: Present evidence",
+      "type": "evidence",
+      "scene": "evidence",
+      "speaker": "nietzsche",
+      "lines": [
+        "[PLACEHOLDER Nietzsche whisper: show them where reason and preference meet]"
+      ],
+      "prompt": "Present an exhibit.",
+      "retryPrompt": "Try once more, for reduced credit.",
+      "exhibits": [
+        "venn",
+        "pinto_memo",
+        "murderer_door"
+      ],
+      "correct": "venn",
+      "deltaCorrect": 15,
+      "deltaRetry": 8,
+      "deltaWrong": -5,
+      "retries": 1,
+      "onCorrect": {
+        "lines": [
+          {
+            "text": "[PLACEHOLDER Kant: composure cracks at the overlapping circles]",
+            "expression": "irritated"
+          }
+        ]
+      },
+      "onWrong": {
+        "lines": [
+          {
+            "text": "[PLACEHOLDER Kant gloats: this proves nothing about me]",
+            "expression": "smug"
+          }
+        ]
+      },
+      "onFail": {
+        "lines": [
+          {
+            "speaker": "judge",
+            "text": "[PLACEHOLDER Judge: let us move on]"
+          }
+        ]
+      },
+      "next": "round4"
+    },
+    {
+      "id": "round4",
+      "label": "Round 4: Whose reason?",
+      "scene": "stand",
+      "speaker": "kant",
+      "expression": "irritated",
+      "lines": [
+        "[PLACEHOLDER Kant: Everyone must obey this law, and reason gives it.]"
+      ],
+      "choices": [
+        {
+          "text": "[PLACEHOLDER MOTIVE question: whose reason?]",
+          "tag": "motive",
+          "delta": 6,
+          "reply": {
+            "any": [
+              "[PLACEHOLDER Kant: reason as he finds it in himself, and he resents being made to say it]"
+            ]
+          },
+          "aside": "[PLACEHOLDER Nietzsche whisper: tightening]",
+          "review": "[PLACEHOLDER note: located the lawgiver in Kant]",
+          "followUp": {
+            "prompt": "Follow up.",
+            "choices": [
+              {
+                "text": "[PLACEHOLDER MOTIVE follow-up: and everyone else must obey what you find in yourself?]",
+                "tag": "motive",
+                "delta": 6,
+                "reply": {
+                  "any": [
+                    {
+                      "text": "[PLACEHOLDER Kant: furious: yes, as they ought]",
+                      "expression": "furious"
+                    }
+                  ]
+                },
+                "aside": "[PLACEHOLDER Nietzsche whisper: section 187, almost word for word]",
+                "review": "[PLACEHOLDER note: drew out \"others ought to be no different\"]"
+              },
+              {
+                "text": "[PLACEHOLDER LOGIC follow-up: is reason the same in everyone?]",
+                "tag": "logic",
+                "delta": 2,
+                "reply": {
+                  "any": [
+                    "[PLACEHOLDER Kant: yes, by definition; he relaxes]"
+                  ]
+                },
+                "review": "[PLACEHOLDER note: debated reason in the abstract]"
+              }
+            ]
+          }
+        },
+        {
+          "text": "[PLACEHOLDER LOGIC question: can reason alone motivate?]",
+          "tag": "logic",
+          "delta": 5,
+          "reply": {
+            "any": [
+              "[PLACEHOLDER Kant: lectures on the will]"
+            ]
+          },
+          "aside": "[PLACEHOLDER Nietzsche mutters: you let him off]",
+          "review": "[PLACEHOLDER note: debated moral psychology in the abstract]"
+        }
+      ],
+      "next": "slip2"
+    },
+    {
+      "id": "slip2",
+      "type": "slip",
+      "label": "Spot the slip: on obedience",
+      "scene": "stand",
+      "speaker": "judge",
+      "title": "Testimony of Immanuel Kant: on obedience",
+      "prompt": "Click the phrase where the man shows through the rule.",
+      "testimony": [
+        "[PLACEHOLDER statement 1 neutral clause], [PLACEHOLDER neutral clause].",
+        "[PLACEHOLDER statement 2 neutral clause] — {{[PLACEHOLDER SLIP: the phrase showing he needs others to obey as he does]}}."
+      ],
+      "deltaCorrect": 8,
+      "deltaRetry": 4,
+      "deltaWrong": -3,
+      "retries": 1,
+      "onCorrect": {
+        "lines": [
+          {
+            "text": "[PLACEHOLDER Kant: caught; tries to take the phrase back]",
+            "expression": "indignant"
+          }
+        ],
+        "aside": "[PLACEHOLDER Nietzsche whisper: the sign-language of the affects, in his own words]"
+      },
+      "onWrong": {
+        "lines": [
+          {
+            "text": "[PLACEHOLDER Kant: smug; that phrase is merely accurate]",
+            "expression": "smug"
+          }
+        ]
+      },
+      "onFail": {
+        "lines": [
+          {
+            "speaker": "nietzsche",
+            "text": "[PLACEHOLDER Nietzsche: points out the highlighted phrase and why it gives him away]"
+          }
+        ]
+      },
+      "review": "[PLACEHOLDER note: what the slip shows about him]",
+      "next": "evidence2"
+    },
+    {
+      "id": "evidence2",
+      "label": "Round 5: Present evidence",
+      "type": "evidence",
+      "scene": "evidence",
+      "speaker": "nietzsche",
+      "lines": [
+        "[PLACEHOLDER Nietzsche whisper: now the climax. Show the passion behind the duty]"
+      ],
+      "prompt": "Present an exhibit.",
+      "retryPrompt": "Try once more, for reduced credit.",
+      "exhibits": [
+        "duty_hymn",
+        "formula_table",
+        "murderer_door"
+      ],
+      "correct": "duty_hymn",
+      "deltaCorrect": 20,
+      "deltaRetry": 10,
+      "deltaWrong": -5,
+      "retries": 1,
+      "onCorrect": {
+        "lines": {
+          "any": [
+            {
+              "text": "[PLACEHOLDER Kant: rallies, a hymn is merely rhetoric]",
+              "expression": "indignant"
+            }
+          ],
+          "high": [
+            {
+              "text": "[PLACEHOLDER Kant near-confession: what deserves respect in him is that he can obey, and others ought to be no different]",
+              "expression": "furious"
+            }
+          ]
+        },
+        "aside": "[PLACEHOLDER Nietzsche whisper: there it is, section 187]"
+      },
+      "onWrong": {
+        "lines": [
+          {
+            "text": "[PLACEHOLDER Kant gloats]",
+            "expression": "smug"
+          }
+        ]
+      },
+      "onFail": {
+        "lines": [
+          "[PLACEHOLDER Kant: re-masks completely]"
+        ]
+      },
+      "next": "closing"
+    },
+    {
+      "id": "closing",
+      "label": "Closing statement",
+      "scene": "court",
+      "speaker": "judge",
+      "lines": [
+        "[PLACEHOLDER Judge: counsel, your closing statement]"
+      ],
+      "prompt": "Choose your closing.",
+      "choices": [
+        {
+          "text": "[PLACEHOLDER MOTIVE closing: the rule is Kant's need to obey and be obeyed]",
+          "tag": "motive",
+          "delta": 13,
+          "review": "[PLACEHOLDER note: closed on section 187]"
+        },
+        {
+          "text": "[PLACEHOLDER MOTIVE-lite closing: Kant's temperament shaped his rule]",
+          "tag": "motive",
+          "delta": 8,
+          "review": "[PLACEHOLDER note: close, but missed obedience]"
+        },
+        {
+          "text": "[PLACEHOLDER LOGIC closing: the murderer at the door refutes him]",
+          "tag": "logic",
+          "delta": 6,
+          "review": "[PLACEHOLDER note: refutation, not exposure]"
+        }
+      ],
+      "next": "jury_return"
+    },
+    {
+      "id": "jury_return",
+      "scene": "court",
+      "speaker": "judge",
+      "lines": [
+        "[PLACEHOLDER Judge: the jury has returned. Has it reached a verdict?]"
+      ],
+      "next": "verdict"
+    },
+    {
+      "id": "verdict",
+      "type": "verdict",
+      "scene": "jury",
+      "speaker": "foreperson",
+      "lines": []
+    }
+  ],
+  "verdicts": {
+    "confession": [
+      "[PLACEHOLDER Foreperson: we find A Confession]",
+      "[PLACEHOLDER Foreperson: section 187 answer in plain words: the universal law reflects Kant's own need to obey and be obeyed]"
+    ],
+    "symptom": [
+      "[PLACEHOLDER Foreperson: we find A Symptom]",
+      "[PLACEHOLDER Foreperson: section 187 answer, noting the motive showed through in places]"
+    ],
+    "error": [
+      "[PLACEHOLDER Foreperson: we find An Error]",
+      "[PLACEHOLDER Foreperson: section 187 answer, phrased as what counsel should have shown]"
+    ],
+    "law": [
+      "[PLACEHOLDER Foreperson: we find Universal Law]",
+      "[PLACEHOLDER Foreperson: section 187 answer, phrased as what counsel should have shown]"
+    ]
+  }
+}

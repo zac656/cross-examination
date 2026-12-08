@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cross-Examination</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Dev banner: lists problems found in data/script.json -->
+    <div id="dev-banner" hidden></div>
+
+    <!-- Top bar: meter + always-visible controls -->
+    <header id="topbar">
+      <div id="hud" hidden>
+        <div class="meter" role="meter" aria-label="Motive Exposed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span class="meter-label">Motive Exposed</span>
+          <div class="meter-track">
+            <div class="meter-fill"></div>
+            <span class="meter-tick" style="left:25%"></span>
+            <span class="meter-tick" style="left:50%"></span>
+            <span class="meter-tick" style="left:75%"></span>
+          </div>
+          <span class="meter-value">0</span>
+          <span class="meter-delta" aria-live="polite"></span>
+        </div>
+      </div>
+      <div id="controls">
+        <button id="sound-toggle" type="button" aria-pressed="false">Sound: off</button>
+        <button id="settings-open" type="button">Settings <kbd>Esc</kbd></button>
+      </div>
+    </header>
+
+    <!-- Stage: SVG scene, with the easel / exhibit picker / choices on top -->
+    <main id="stage">
+      <div id="scene"></div>
+
+      <div id="easel" hidden>
+        <div class="easel-board">
+          <div class="easel-art"></div>
+          <div class="stamp" aria-live="assertive"></div>
+        </div>
+        <p class="easel-caption"></p>
+      </div>
+
+      <div id="exhibit-picker" hidden>
+        <p class="picker-prompt"></p>
+        <div class="picker-cards" role="group" aria-label="Exhibits"></div>
+      </div>
+
+      <!-- Spot the slip: Kant's testimony as a court record -->
+      <div id="testimony" hidden>
+        <div class="record" role="group" aria-labelledby="record-title">
+          <h2 id="record-title" class="record-title"></h2>
+          <p class="record-prompt"></p>
+          <div class="record-body"></div>
+          <div class="stamp record-stamp" aria-live="assertive"></div>
+        </div>
+      </div>
+
+      <section id="choices" hidden aria-label="Choices">
+        <p class="choices-prompt"></p>
+        <div class="choices-list" role="group"></div>
+      </section>
+    </main>
+
+    <!-- Dialogue box -->
+    <section id="dialogue" hidden aria-live="polite">
+      <div class="portrait" aria-hidden="true"></div>
+      <div class="dialogue-body">
+        <div class="speaker"></div>
+        <p class="text"></p>
+      </div>
+      <button class="advance" type="button" aria-label="Continue">&#9656;</button>
+    </section>
+
+    <!-- Title screen -->
+    <section id="title-screen" class="overlay" hidden>
+      <div class="card">
+        <h1>Cross-Examination</h1>
+        <p class="case">The People v. the Categorical Imperative</p>
+        <form id="title-form">
+          <label for="name-input">Enter your name, counsel</label>
+          <input id="name-input" type="text" maxlength="24" autocomplete="off" placeholder="Counsel">
+          <fieldset class="setting">
+            <legend>Text speed</legend>
+            <label><input type="radio" name="title-speed" value="slow"> Slow</label>
+            <label><input type="radio" name="title-speed" value="normal"> Normal</label>
+            <label><input type="radio" name="title-speed" value="instant"> Instant</label>
+          </fieldset>
+          <label class="setting check"><input type="checkbox" id="title-sound"> Sound effects</label>
+          <button type="submit">Begin</button>
+        </form>
+        <p id="load-status" class="small">Loading script&hellip;</p>
+        <p class="small keys">Keys: <kbd>Space</kbd>/<kbd>Enter</kbd> continue &middot; <kbd>1</kbd>&ndash;<kbd>4</kbd> choose &middot; <kbd>Esc</kbd> settings. Underlined terms show a definition on hover or focus.</p>
+      </div>
+    </section>
+
+    <!-- Settings (Esc) -->
+    <section id="settings" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="card">
+        <h2 id="settings-title">Settings</h2>
+        <fieldset class="setting">
+          <legend>Text speed</legend>
+          <label><input type="radio" name="speed" value="slow"> Slow</label>
+          <label><input type="radio" name="speed" value="normal"> Normal</label>
+          <label><input type="radio" name="speed" value="instant"> Instant</label>
+        </fieldset>
+        <label class="setting check"><input type="checkbox" id="settings-sound"> Sound effects</label>
+        <p class="small">Click or press <kbd>Space</kbd> mid-line to show the whole line at once.</p>
+        <button id="settings-close" type="button">Close <kbd>Esc</kbd></button>
+      </div>
+    </section>
+
+    <!-- End screen -->
+    <section id="end-screen" class="overlay" hidden>
+      <div class="card wide">
+        <h2>Verdict: <span class="end-tier"></span></h2>
+        <p class="end-meter"></p>
+        <h3>Transcript</h3>
+        <ol class="transcript"></ol>
+        <button id="play-again" type="button">Play again</button>
+      </div>
+    </section>
+
+    <!-- Small screens -->
+    <section id="small-screen" class="overlay" hidden>
+      <div class="card">
+        <h2>Best played on a laptop</h2>
+        <p>Cross-Examination is designed for a laptop or desktop screen with a keyboard. It may be cramped here.</p>
+        <button id="play-anyway" type="button">Play anyway</button>
+      </div>
+    </section>
+
+    <!-- Fatal error (e.g. opened without a server) -->
+    <section id="fatal" class="overlay" hidden>
+      <div class="card"><h2>Something went wrong</h2><p class="fatal-msg"></p></div>
+    </section>
+
+    <!-- Glossary pop-up -->
+    <div id="tooltip" role="tooltip" hidden><strong class="tt-term"></strong><span class="tt-def"></span></div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
