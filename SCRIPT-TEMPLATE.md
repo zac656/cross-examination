@@ -122,6 +122,9 @@ _Kant's face at the start: smug._
 **`kant_sworn.line.2`** · KANT  
 → Always. I can never lie! Things have a price because they can be replaced. A person can't be, so a person has dignity, not a price.
 
+**`kant_sworn.line.3`** · NIETZSCHE _(whispering, face: scheming)_  
+→ There's his rule. Don't argue with it. Find the man who needs it.
+
 ## 3. Round 1: Why this rule?
 
 _Kant gives textbook answers. The motive line draws out his Pietist upbringing (his mother; the Collegium Fridericianum)._  

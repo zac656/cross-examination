@@ -254,6 +254,10 @@ async function sayAll(lines, defaultSpeaker, band = currentBand()) {
     const isObj = typeof line === 'object' && line !== null;
     const speaker = isObj ? line.speaker ?? defaultSpeaker : defaultSpeaker;
     const text = isObj ? line.text : line;
+    if (isObj && line.aside) { // a whisper from Nietzsche, outside a question round
+      await aside(text, line.expression ?? 'intense');
+      continue;
+    }
     if (isObj && line.expression) {
       if (speaker === 'nietzsche') view.nietzscheExpr = line.expression;
       else view.kantExpr = line.expression;

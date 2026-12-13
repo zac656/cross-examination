@@ -183,7 +183,13 @@
           "speaker": "clerk",
           "text": "Immanuel Kant, do you swear to tell the truth, the whole truth and nothing but the truth?"
         },
-        "Always. I can never lie! Things have a price because they can be replaced. A person can't be, so a person has dignity, not a price."
+        "Always. I can never lie! Things have a price because they can be replaced. A person can't be, so a person has dignity, not a price.",
+        {
+          "speaker": "nietzsche",
+          "aside": true,
+          "expression": "scheming",
+          "text": "There's his rule. Don't argue with it. Find the man who needs it."
+        }
       ],
       "next": "round1"
     },

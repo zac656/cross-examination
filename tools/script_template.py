@@ -124,6 +124,8 @@ def face_note(line):
     if not isinstance(line, dict):
         return ""
     bits = []
+    if line.get("aside"):
+        bits.append("whispering")
     if line.get("expression"):
         bits.append(f"face: {line['expression']}")
     if line.get("sfx"):

@@ -24,6 +24,7 @@ All dialogue, choices, scores, exhibits and verdict thresholds live in `data/scr
 
 - **Scenes** (`"scene"`): `chambers`, `court`, `stand`, `evidence`, `jury`.
 - **Lines** can be plain strings, or objects: `{ "speaker": "judge", "text": "...", "expression": "cornered", "sfx": "gavel" }`.
+- **Whispers**: give a Nietzsche line `"aside": true` to show it as a whisper (dark box, small portrait) anywhere in the script.
 - **Kant's expressions**: `smug`, `lecturing`, `irritated`, `indignant`, `furious`, `flustered`, `cornered`, `near-confession`. Set one on a node (`"expression"`) or a line. Without one, his face follows the meter: smug → irritated → indignant → furious. The meter also adds a sweat drop, then an anger vein, then steam and a slipped wig (thresholds in `meta.kantThresholds`).
 - **Nietzsche's expressions** (on his lines): `intense`, `pleased`, `groan`, `scheming`.
 - **Sound effects** (`"sfx"`): `gavel`, `thunk`, `murmur`, `rustle`, `tick`. Many play automatically (evidence, verdict, big meter jumps).
