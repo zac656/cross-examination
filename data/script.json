@@ -675,13 +675,13 @@
       "prompt": "Choose your closing.",
       "choices": [
         {
-          "text": "Kant needs to obey, so he makes everyone else obey too.",
+          "text": "Kant's universal law is his own need to obey, turned into a rule everyone else must follow.",
           "tag": "motive",
           "delta": 13,
           "review": "That is my section 187. I couldn’t have put it better."
         },
         {
-          "text": "Kant loves order, and his moral law suits his temperament.",
+          "text": "Kant is a man who likes order and routine in his own life.",
           "tag": "motive",
           "delta": 8,
           "review": "Very close, but you left out obedience."

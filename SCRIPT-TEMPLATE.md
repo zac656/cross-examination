@@ -497,7 +497,7 @@ _Target: about 100 words._
 #### Question 1 — MOTIVE (+13, ends the round)
 
 **`closing.q1.question`** · QUESTION (the player asks)  
-→ Kant needs to obey, so he makes everyone else obey too.
+→ Kant's universal law is his own need to obey, turned into a rule everyone else must follow.
 
 **`closing.q1.note`** · NIETZSCHE'S NOTE _(shown on the end-screen transcript)_  
 → That is my section 187. I couldn’t have put it better.
@@ -505,7 +505,7 @@ _Target: about 100 words._
 #### Question 2 — MOTIVE (+8, ends the round)
 
 **`closing.q2.question`** · QUESTION (the player asks)  
-→ Kant loves order, and his moral law suits his temperament.
+→ Kant is a man who likes order and routine in his own life.
 
 **`closing.q2.note`** · NIETZSCHE'S NOTE _(shown on the end-screen transcript)_  
 → Very close, but you left out obedience.
