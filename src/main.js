@@ -20,6 +20,40 @@ const state = {
 let script = null;
 let nodes = {};
 
+// ---------- Checkpoints (survive a refresh) ----------
+// Saved at the start of every node in sessionStorage: it stays on this
+// computer, survives a refresh and is cleared when the tab closes.
+// Resuming replays that node from its start, with the meter as it was then.
+
+const SAVE_KEY = 'cross-examination-checkpoint';
+let lastPlace = '';
+
+function saveCheckpoint(id) {
+  try {
+    sessionStorage.setItem(SAVE_KEY, JSON.stringify({
+      node: id,
+      name: state.name,
+      meter: state.meter,
+      transcript: state.transcript,
+      kantShownLevel: view.kantShownLevel,
+      place: lastPlace,
+    }));
+  } catch { /* storage unavailable: just no resume */ }
+}
+
+function loadCheckpoint() {
+  try {
+    const s = JSON.parse(sessionStorage.getItem(SAVE_KEY));
+    return s && nodes[s.node] ? s : null; // ignore saves from an older script
+  } catch {
+    return null;
+  }
+}
+
+function clearCheckpoint() {
+  try { sessionStorage.removeItem(SAVE_KEY); } catch { /* ignore */ }
+}
+
 // ---------- Loading & validation ----------
 
 async function loadScript() {
@@ -513,6 +547,7 @@ async function playVerdict(node) {
   const tier = tierFor(state.meter, script.meta.tiers);
   audio.play('gavel');
   await sayAll(script.verdicts[tier.id], node.speaker);
+  clearCheckpoint(); // the trial is over: a refresh now starts fresh
   await ui.endScreen({ name: state.name, meter: state.meter, tier, transcript: state.transcript });
 }
 
@@ -526,21 +561,25 @@ const players = {
 
 // ---------- Main loop ----------
 
-async function playthrough() {
-  state.meter = 0;
-  state.transcript = [];
+async function playthrough(resume = null) {
+  state.meter = resume?.meter ?? 0;
+  state.transcript = resume?.transcript ?? [];
   ui.resetHistory();
-  view.kantShownLevel = 0;
+  view.kantShownLevel = resume?.kantShownLevel ?? 0;
   view.wigSlipUntil = 0;
-  ui.setMeter(0);
+  view.kantExpr = null;
+  lastPlace = resume?.place ?? '';
+  ui.setMeter(state.meter);
   ui.showHud(true);
 
-  let id = script.meta.start ?? script.nodes[0].id;
+  let id = resume?.node ?? script.meta.start ?? script.nodes[0].id;
   while (id) {
     const node = nodes[id];
     if (!node) { ui.fatal(`Script error: node "${id}" does not exist.`); return false; }
     const play = players[nodeType(node)];
     if (!play) { ui.fatal(`Script error: node "${id}" has unknown type "${node.type}".`); return false; }
+    lastPlace = node.label ?? (lastPlace || script.meta.scenes?.[node.scene] || '');
+    saveCheckpoint(id);
     await enterScene(node);
     if (node.label) {
       audio.play('gavel');
@@ -548,6 +587,7 @@ async function playthrough() {
     }
     id = await play(node);
   }
+  clearCheckpoint(); // finished: Play again starts fresh
   return true;
 }
 
@@ -572,9 +612,16 @@ async function main() {
   await ui.setScene('court', sceneSvg('court', sceneCtx()));
 
   await ui.smallScreenNotice();
-  state.name = await ui.titleScreen();
+  const saved = loadCheckpoint();
+  const choice = await ui.titleScreen(
+    saved?.name ?? '',
+    saved ? `${saved.place || 'where you left off'} · meter ${saved.meter}` : null,
+  );
+  let resume = choice.resume ? saved : null;
+  state.name = resume?.name ?? choice.name;
+  if (!resume) clearCheckpoint();
   // Play again keeps the name and resets everything else.
-  while (await playthrough()) { /* loop */ }
+  while (await playthrough(resume)) { resume = null; }
 }
 
 main();

@@ -104,6 +104,11 @@
       <div class="card">
         <h1>Cross-Examination</h1>
         <p class="case">The People v. the Categorical Imperative</p>
+        <!-- Shown after a refresh mid-game -->
+        <div class="resume-box" hidden>
+          <p>You were in the middle of a trial.</p>
+          <button id="resume-btn" type="button"></button>
+        </div>
         <form id="title-form">
           <label for="name-input">Enter your name, counsel</label>
           <input id="name-input" type="text" maxlength="24" autocomplete="off" placeholder="Counsel">
@@ -114,7 +119,7 @@
             <label><input type="radio" name="title-speed" value="instant"> Instant</label>
           </fieldset>
           <label class="setting check"><input type="checkbox" id="title-sound"> Sound effects</label>
-          <button type="submit">Begin</button>
+          <button type="submit" id="begin-btn">Begin</button>
         </form>
         <p id="load-status" class="small">Loading script&hellip;</p>
         <p class="small keys">Keys: <kbd>Space</kbd>/<kbd>Enter</kbd> continue &middot; <kbd>1</kbd>&ndash;<kbd>4</kbd> choose &middot; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> back / next &middot; <kbd>Esc</kbd> settings. Underlined terms show a definition on hover or focus.</p>

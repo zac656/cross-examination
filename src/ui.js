@@ -715,20 +715,36 @@ function hideChoices() {
 export function setLoadStatus(text) { el.loadStatus.textContent = text; }
 
 /** Resolves with the player's name (defaults to "Counsel"). */
-export function titleScreen(defaultName = '') {
+/**
+ * Resolves with { name, resume }. `resumeLabel` (e.g. "Round 4 · meter 47")
+ * shows a Resume button for a game interrupted by a refresh.
+ */
+export function titleScreen(defaultName = '', resumeLabel = null) {
   el.title.hidden = false;
   el.dialogue.hidden = true;
   showHud(false);
   el.nameInput.value = defaultName;
-  el.nameInput.focus();
+  const box = document.querySelector('.resume-box');
+  const resumeBtn = document.getElementById('resume-btn');
+  const begin = document.getElementById('begin-btn');
+  box.hidden = !resumeLabel;
+  begin.textContent = resumeLabel ? 'New game' : 'Begin';
+  if (resumeLabel) {
+    resumeBtn.textContent = `Resume: ${resumeLabel}`;
+    resumeBtn.focus();
+  } else {
+    el.nameInput.focus();
+  }
   return new Promise(resolve => {
-    el.titleForm.onsubmit = e => {
-      e.preventDefault();
+    const finish = resume => {
       const name = el.nameInput.value.trim().replace(/\s+/g, ' ') || 'Counsel';
       el.title.hidden = true;
       el.titleForm.onsubmit = e2 => e2.preventDefault();
-      resolve(name);
+      resumeBtn.onclick = null;
+      resolve({ name, resume });
     };
+    el.titleForm.onsubmit = e => { e.preventDefault(); finish(false); };
+    resumeBtn.onclick = () => finish(true);
   });
 }
 
