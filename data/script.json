@@ -61,33 +61,33 @@
   "exhibits": {
     "pinto_memo": {
       "title": "Exhibit A: Ford Pinto cost-benefit memo (1973)",
-      "caption": "Ford's 1973 cost-benefit analysis, using a government figure of $200,725 per death.",
+      "caption": "Ford’s 1973 cost-benefit memo. Each death is entered at $200,725.",
       "tag": "logic",
-      "review": "[PLACEHOLDER Nietzsche note: why the Pinto memo is the trigger, not the evidence against Kant]"
+      "review": "It started the trial, it says nothing about Kant."
     },
     "venn": {
       "title": "Venn diagram: What Reason Commands / What Kant Prefers",
-      "caption": "[PLACEHOLDER caption: the two circles almost overlap]",
+      "caption": "Two circles, you have to squint to see any difference.",
       "tag": "motive",
-      "review": "[PLACEHOLDER Nietzsche note: the rule and the man's preferences coincide]"
+      "review": "Reason commanded exactly what he already liked."
     },
     "duty_hymn": {
       "title": "\"Duty! Thou sublime and mighty name\" (Critique of Practical Reason)",
-      "caption": "[PLACEHOLDER caption: passion where pure reason should be]",
+      "caption": "Kant breaks off his argument to address Duty in person.",
       "tag": "motive",
-      "review": "[PLACEHOLDER Nietzsche note: a hymn is an affect, not a deduction]"
+      "review": "Nobody deduces a hymn. He felt this."
     },
     "murderer_door": {
       "title": "The murderer at the door (1797 essay on lying)",
-      "caption": "[PLACEHOLDER caption: decoy, a logic attack]",
+      "caption": "A murderer wants to find your friend. Kant says you may not lie.",
       "tag": "logic",
-      "review": "[PLACEHOLDER Nietzsche note: good philosophy, wrong question]"
+      "review": "Good philosophy, but we were asking about the man."
     },
     "formula_table": {
       "title": "Table: the formulas of the categorical imperative compared",
-      "caption": "[PLACEHOLDER caption: decoy, alleged inconsistency]",
+      "caption": "Kant’s formulas side by side, with alleged disagreements in red.",
       "tag": "logic",
-      "review": "[PLACEHOLDER Nietzsche note: a refuted rule can still be believed]"
+      "review": "People go on believing refuted rules. I ask why."
     }
   },
   "nodes": [
@@ -96,8 +96,8 @@
       "scene": "chambers",
       "speaker": "nietzsche",
       "lines": [
-        "Come in {name}, and mind the books. Tomorrow you will cross-examine Immanuel Kant, who says one moral law binds everybody.",
-        "Read section 187 of my book, Beyond Good and Evil, tonight. Moralities are a sign-language of their creator. Some justify the man who made them, and some calm him down.",
+        "Come in, {name}, and mind the books. Tomorrow you cross-examine Immanuel Kant, the philosopher who says one moral law binds everybody.",
+        "Read section 187 of my book, Beyond Good and Evil, tonight. A morality is a kind of sign language: it shows what its creator feels. Some justify the man who made them, and some calm him down.",
         {
           "speaker": "nietzsche",
           "text": "Remember, don’t argue about whether his rule is true. He enjoys that. Ask what it tells us about the man who needs it.",
@@ -133,7 +133,7 @@
           "delta": 0,
           "reply": {
             "any": [
-              "A fair point, and Kant has an essay prepared to answer it. Ask why he wants the rule."
+              "A fair point, but Kant has already written an essay answering it. Ask WHY he wants the rule."
             ]
           },
           "review": "A decent objection, but we learnt nothing about the man."
@@ -157,7 +157,7 @@
       "lines": [
         {
           "speaker": "judge",
-          "text": "Order in the court! This is The People v. The Categorical Imperative. The People enter Exhibit A, a memo from the Ford Motor Company.",
+          "text": "Order in the court! This is The People v. the Categorical Imperative. The People enter Exhibit A, an internal memo from the Ford Motor Company.",
           "sfx": "gavel"
         }
       ],
@@ -169,7 +169,7 @@
       "speaker": "judge",
       "show": "pinto_memo",
       "lines": [
-        "In 1973 this memo priced a death at $200,725. May a human life be given a price? Our witness says he has a law about that."
+        "In 1973 this memo weighed the cost of a car safety fix against lives saved, and priced each death at $200,725. May a human life be given a price? Our witness says he has a law about that."
       ],
       "next": "kant_sworn"
     },
@@ -183,7 +183,7 @@
           "speaker": "clerk",
           "text": "Immanuel Kant, do you swear to tell the truth, the whole truth and nothing but the truth?"
         },
-        "Always, I can never lie! What has a price can be replaced. Humanity has dignity, it cannot be treated like any common object."
+        "Always. I can never lie! Things have a price because they can be replaced. A person can't be, so a person has dignity, not a price."
       ],
       "next": "round1"
     },
@@ -203,7 +203,7 @@
           "delta": 6,
           "reply": {
             "any": [
-              "My mother was a Pietist. The school I attended, the Collegium Fridericianum, was also Pietist. They shaped me at first I suppose, but reason did the rest."
+              "My mother was a Pietist, a very strict kind of Protestant. My school, the Collegium Fridericianum, was Pietist too. They shaped me at first, I suppose, but reason did the rest."
             ]
           },
           "aside": "Good, he has brought his mother into it. Keep going.",
@@ -243,7 +243,7 @@
           "delta": 5,
           "reply": {
             "any": [
-              "Gladly! Take a maxim and ask whether you could apply it as a law for everyone. I have brought nine examples."
+              "Gladly! Take the rule you're acting on, your maxim, and ask whether everyone could follow it as a law. I have brought nine examples."
             ]
           },
           "aside": "Nine! You’ve given him a lecture hall!",
@@ -306,12 +306,12 @@
           }
         },
         {
-          "text": "Are you sure your versions of the law agree?",
+          "text": "You've written your law in three different ways. Are you sure they agree?",
           "tag": "logic",
           "delta": 5,
           "reply": {
             "any": [
-              "They are one law seen from the three sides, as I explained in 1785. Next."
+              "They are one law seen from three sides, as I explained in my book of 1785. Next."
             ]
           },
           "aside": "You’d get a doctorate for that. I wanted a confession.",
@@ -329,8 +329,8 @@
       "title": "Testimony of Immanuel Kant: on his day",
       "prompt": "Click the phrase where the man shows through the rule.",
       "testimony": [
-        "[PLACEHOLDER statement 1 neutral clause], [PLACEHOLDER neutral clause].",
-        "[PLACEHOLDER statement 2 neutral clause]; {{[PLACEHOLDER SLIP: the phrase where a feeling shows such as comfort in order]}}."
+        "My servant wakes me just before five, and I take weak tea with one pipe.",
+        "I teach, I dine with friends, I walk alone. {{I feel safe when nothing has moved.}}"
       ],
       "deltaCorrect": 8,
       "deltaRetry": 4,
@@ -339,16 +339,16 @@
       "onCorrect": {
         "lines": [
           {
-            "text": "[PLACEHOLDER Kant: caught; tries to take the phrase back]",
+            "text": "Did I say safe? I was talking about the furniture moving. One could trip.",
             "expression": "indignant"
           }
         ],
-        "aside": "[PLACEHOLDER Nietzsche whisper: the sign-language of the affects, in his own words]"
+        "aside": "That's the sign-language of the affects, in his own words."
       },
       "onWrong": {
         "lines": [
           {
-            "text": "[PLACEHOLDER Kant: smug; that phrase is merely accurate]",
+            "text": "This is simply what happens. Ask my servant.",
             "expression": "smug"
           }
         ]
@@ -357,11 +357,11 @@
         "lines": [
           {
             "speaker": "nietzsche",
-            "text": "[PLACEHOLDER Nietzsche: points out the highlighted phrase and why it gives him away]"
+            "text": "It was “I feel safe.” He was listing facts and a feeling got in. Order brings him comfort."
           }
         ]
       },
-      "review": "[PLACEHOLDER note: what the slip shows about him]",
+      "review": "He needs order to feel safe.",
       "next": "evidence1"
     },
     {
@@ -371,7 +371,7 @@
       "scene": "evidence",
       "speaker": "nietzsche",
       "lines": [
-        "[PLACEHOLDER Nietzsche whisper: show them where reason and preference meet]"
+        "He says his own tastes have no say in the law. Show the jury how well his reason and his tastes get on."
       ],
       "prompt": "Present an exhibit.",
       "retryPrompt": "Try once more, for reduced credit.",
@@ -388,7 +388,7 @@
       "onCorrect": {
         "lines": [
           {
-            "text": "[PLACEHOLDER Kant: composure cracks at the overlapping circles]",
+            "text": "A coincidence! Reason commanded it, and I happened to want it already. Who drew these infernal circles?",
             "expression": "irritated"
           }
         ]
@@ -396,7 +396,7 @@
       "onWrong": {
         "lines": [
           {
-            "text": "[PLACEHOLDER Kant gloats: this proves nothing about me]",
+            "text": "And what does that prove about me? Nothing! Do try another.",
             "expression": "smug"
           }
         ]
@@ -405,7 +405,7 @@
         "lines": [
           {
             "speaker": "judge",
-            "text": "[PLACEHOLDER Judge: let us move on]"
+            "text": "We shall move on, counsel. The easel is only borrowed."
           }
         ]
       },
@@ -418,63 +418,63 @@
       "speaker": "kant",
       "expression": "irritated",
       "lines": [
-        "[PLACEHOLDER Kant: Everyone must obey this law, and reason gives it.]"
+        "I shall put this simply, for counsel's sake. Everyone must obey the moral law, and reason gives it to us."
       ],
       "choices": [
         {
-          "text": "[PLACEHOLDER MOTIVE question: whose reason?]",
+          "text": "Whose reason?",
           "tag": "motive",
           "delta": 6,
           "reply": {
             "any": [
-              "[PLACEHOLDER Kant: reason as he finds it in himself, and he resents being made to say it]"
+              "Everybody’s! I found it in myself, if you must know. I resent the question."
             ]
           },
-          "aside": "[PLACEHOLDER Nietzsche whisper: tightening]",
-          "review": "[PLACEHOLDER note: located the lawgiver in Kant]",
+          "aside": "Two words, and he’s sweating. Stay on this.",
+          "review": "You asked who gives the law, and found Kant.",
           "followUp": {
             "prompt": "Follow up.",
             "choices": [
               {
-                "text": "[PLACEHOLDER MOTIVE follow-up: and everyone else must obey what you find in yourself?]",
+                "text": "So we must all obey what you found in yourself?",
                 "tag": "motive",
                 "delta": 6,
                 "reply": {
                   "any": [
                     {
-                      "text": "[PLACEHOLDER Kant: furious: yes, as they ought]",
+                      "text": "Yes! I obey it every day without complaint! Why should it be any different for you?",
                       "expression": "furious"
                     }
                   ]
                 },
-                "aside": "[PLACEHOLDER Nietzsche whisper: section 187, almost word for word]",
-                "review": "[PLACEHOLDER note: drew out \"others ought to be no different\"]"
+                "aside": "That’s section 187 of my book, nearly word for word. He ought to cite me!",
+                "review": "He obeys, so others ought to be no different."
               },
               {
-                "text": "[PLACEHOLDER LOGIC follow-up: is reason the same in everyone?]",
+                "text": "Surely your reason is the same as mine?",
                 "tag": "logic",
                 "delta": 2,
                 "reply": {
                   "any": [
-                    "[PLACEHOLDER Kant: yes, by definition; he relaxes]"
+                    "By definition. If it varied, it would be taste. What a relief to have a proper question."
                   ]
                 },
-                "review": "[PLACEHOLDER note: debated reason in the abstract]"
+                "review": "You let him swap his own reason for everyone’s."
               }
             ]
           }
         },
         {
-          "text": "[PLACEHOLDER LOGIC question: can reason alone motivate?]",
+          "text": "Do you think reason alone can make anybody act?",
           "tag": "logic",
           "delta": 5,
           "reply": {
             "any": [
-              "[PLACEHOLDER Kant: lectures on the will]"
+              "It can, with no help from desire. First, we must define the will. I will begin my lecture now; prepare to take notes for the next 40 minutes."
             ]
           },
-          "aside": "[PLACEHOLDER Nietzsche mutters: you let him off]",
-          "review": "[PLACEHOLDER note: debated moral psychology in the abstract]"
+          "aside": "You’ve let him off! Wake me up when he’s done.",
+          "review": "A serious question about the will. I wanted his."
         }
       ],
       "next": "slip2"
@@ -488,8 +488,8 @@
       "title": "Testimony of Immanuel Kant: on obedience",
       "prompt": "Click the phrase where the man shows through the rule.",
       "testimony": [
-        "[PLACEHOLDER statement 1 neutral clause], [PLACEHOLDER neutral clause].",
-        "[PLACEHOLDER statement 2 neutral clause] — {{[PLACEHOLDER SLIP: the phrase showing he needs others to obey as he does]}}."
+        "The law binds a prince as it binds his cook, and I claim no exception for myself.",
+        "I have obeyed it for many years, whatever I preferred. {{I could not bear to see others let off.}}"
       ],
       "deltaCorrect": 8,
       "deltaRetry": 4,
@@ -498,16 +498,16 @@
       "onCorrect": {
         "lines": [
           {
-            "text": "[PLACEHOLDER Kant: caught; tries to take the phrase back]",
+            "text": "I mean that it would be unjust! I can bear things perfectly well!",
             "expression": "indignant"
           }
         ],
-        "aside": "[PLACEHOLDER Nietzsche whisper: the sign-language of the affects, in his own words]"
+        "aside": "Pure reason, he says, and yet he can't bear to see anyone get out of obeying."
       },
       "onWrong": {
         "lines": [
           {
-            "text": "[PLACEHOLDER Kant: smug; that phrase is merely accurate]",
+            "text": "Quite accurate. I believe I have published it.",
             "expression": "smug"
           }
         ]
@@ -516,11 +516,11 @@
         "lines": [
           {
             "speaker": "nietzsche",
-            "text": "[PLACEHOLDER Nietzsche: points out the highlighted phrase and why it gives him away]"
+            "text": "Look at “I could not bear.” He obeys, and it would hurt him to watch you do less."
           }
         ]
       },
-      "review": "[PLACEHOLDER note: what the slip shows about him]",
+      "review": "His own obedience isn’t enough. He needs yours as well.",
       "next": "evidence2"
     },
     {
@@ -530,7 +530,7 @@
       "scene": "evidence",
       "speaker": "nietzsche",
       "lines": [
-        "[PLACEHOLDER Nietzsche whisper: now the climax. Show the passion behind the duty]"
+        "This is our last exhibit, {name}. He says duty needs no passion. Show them what he wrote about it."
       ],
       "prompt": "Present an exhibit.",
       "retryPrompt": "Try once more, for reduced credit.",
@@ -548,30 +548,30 @@
         "lines": {
           "any": [
             {
-              "text": "[PLACEHOLDER Kant: rallies, a hymn is merely rhetoric]",
+              "text": "A flourish! Every long book is allowed one. The argument resumes directly afterwards.",
               "expression": "indignant"
             }
           ],
           "high": [
             {
-              "text": "[PLACEHOLDER Kant near-confession: what deserves respect in him is that he can obey, and others ought to be no different]",
+              "text": "Yes, I love Duty! I can obey, and that is what deserves respect in me! You ought to be no different!",
               "expression": "furious"
             }
           ]
         },
-        "aside": "[PLACEHOLDER Nietzsche whisper: there it is, section 187]"
+        "aside": "He wrote Duty a love letter. It’s just as I said in section 187."
       },
       "onWrong": {
         "lines": [
           {
-            "text": "[PLACEHOLDER Kant gloats]",
+            "text": "Is that all? I would have been worried, if I had feelings.",
             "expression": "smug"
           }
         ]
       },
       "onFail": {
         "lines": [
-          "[PLACEHOLDER Kant: re-masks completely]"
+          "Then we are finished. The law stands, and I shall be in time for my walk."
         ]
       },
       "next": "closing"
@@ -582,27 +582,27 @@
       "scene": "court",
       "speaker": "judge",
       "lines": [
-        "[PLACEHOLDER Judge: counsel, your closing statement]"
+        "Counsel, your closing statement. Make one point, please. The jury would like its supper."
       ],
       "prompt": "Choose your closing.",
       "choices": [
         {
-          "text": "[PLACEHOLDER MOTIVE closing: the rule is Kant's need to obey and be obeyed]",
+          "text": "Kant needs to obey, so he makes everyone else obey too.",
           "tag": "motive",
           "delta": 13,
-          "review": "[PLACEHOLDER note: closed on section 187]"
+          "review": "That is my section 187. I couldn’t have put it better."
         },
         {
-          "text": "[PLACEHOLDER MOTIVE-lite closing: Kant's temperament shaped his rule]",
+          "text": "Kant loves order, and his moral law suits his temperament.",
           "tag": "motive",
           "delta": 8,
-          "review": "[PLACEHOLDER note: close, but missed obedience]"
+          "review": "Very close, but you left out obedience."
         },
         {
-          "text": "[PLACEHOLDER LOGIC closing: the murderer at the door refutes him]",
+          "text": "Kant won’t let us lie, even to a murderer.",
           "tag": "logic",
           "delta": 6,
-          "review": "[PLACEHOLDER note: refutation, not exposure]"
+          "review": "Kant heard that objection and kept the rule. Ask why."
         }
       ],
       "next": "jury_return"
@@ -612,7 +612,7 @@
       "scene": "court",
       "speaker": "judge",
       "lines": [
-        "[PLACEHOLDER Judge: the jury has returned. Has it reached a verdict?]"
+        "The jury has returned. Have you reached a verdict? And will somebody please wake the clerk!"
       ],
       "next": "verdict"
     },
@@ -626,20 +626,20 @@
   ],
   "verdicts": {
     "confession": [
-      "[PLACEHOLDER Foreperson: we find A Confession]",
-      "[PLACEHOLDER Foreperson: section 187 answer in plain words: the universal law reflects Kant's own need to obey and be obeyed]"
+      "We find Kant's moral law, the categorical imperative, to be A Confession. Counsel got the professor to tell us why he wanted it.",
+      "His universal law justifies his own need for obedience and control. It shows us his psychology, and he presented it as objective truth."
     ],
     "symptom": [
-      "[PLACEHOLDER Foreperson: we find A Symptom]",
-      "[PLACEHOLDER Foreperson: section 187 answer, noting the motive showed through in places]"
+      "We find it to be A Symptom. Now and then we saw the man behind the law, usually when he got angry.",
+      "Kant never admitted his motive, but it showed. His universal law reflects his own wish to obey rules and have others obey them."
     ],
     "error": [
-      "[PLACEHOLDER Foreperson: we find An Error]",
-      "[PLACEHOLDER Foreperson: section 187 answer, phrased as what counsel should have shown]"
+      "We find it to be An Error. Counsel argued well against the rule, but we still don’t know why Kant believes it.",
+      "Counsel should have shown us the motive. Kant is proud that he can obey, and his universal law demands the same of everyone."
     ],
     "law": [
-      "[PLACEHOLDER Foreperson: we find Universal Law]",
-      "[PLACEHOLDER Foreperson: section 187 answer, phrased as what counsel should have shown]"
+      "We find it to be Universal Law. We are all bound by it, and Professor Kant taught us to follow it to the letter.",
+      "Counsel should have asked about the man. Kant’s law reflects his own need to obey and be obeyed, and he called it pure reason."
     ]
   }
 }

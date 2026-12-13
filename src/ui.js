@@ -687,7 +687,7 @@ export function endScreen({ name, meter, tier, transcript }) {
   hideChoices();
   showView('none');
   el.endTier.textContent = tier.name;
-  el.endMeter.textContent = `Counsel ${name}: Motive Exposed ${meter} / 100.`;
+  el.endMeter.textContent = `${name === 'Counsel' ? name : `Counsel ${name}`}: Motive Exposed ${meter} / 100.`;
   el.transcript.replaceChildren(...transcript.map(entry => {
     const li = document.createElement('li');
     const round = document.createElement('div');
