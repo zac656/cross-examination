@@ -368,11 +368,22 @@ export function exhibitReaction(correct, stampText) {
  * Exhibit cards: [{ title, caption, svg, disabled }].
  * Resolves with the chosen index. Number keys match the card numbers.
  */
-export function pickExhibit(cards, { prompt = '' } = {}) {
+export function pickExhibit(cards, { prompt = '', whisperer = null } = {}) {
   advanceHandler = null;
   hideChoices();
-  el.dialogue.hidden = true; // give the exhibit the whole screen
-  el.pickerPrompt.textContent = prompt;
+  // The round's question, whispered by Nietzsche in the dialogue box, so it can't be missed.
+  el.pickerPrompt.textContent = '';
+  if (whisperer && prompt) {
+    el.dialogue.hidden = false;
+    el.dialogue.classList.remove('dim', 'done', 'reviewing');
+    el.dialogue.classList.add('aside', 'prompting');
+    el.speaker.textContent = `${whisperer.name}, whispering`;
+    el.portrait.innerHTML = whisperer.portrait;
+    el.text.replaceChildren(...buildLine(prompt).map(p => { p.span.textContent = p.full; return p.span; }));
+  } else {
+    el.dialogue.hidden = true; // give the exhibit the whole screen
+    el.pickerPrompt.textContent = prompt;
+  }
   const q = s => el.picker.querySelector(s);
   const board = q('.car-board');
   const present = q('.car-present');
@@ -398,6 +409,7 @@ export function pickExhibit(cards, { prompt = '' } = {}) {
       carouselNav = null;
       q('.car-prev').onclick = q('.car-next').onclick = present.onclick = null;
       el.dialogue.hidden = false;
+      el.dialogue.classList.remove('prompting', 'aside');
       resolve(i);
     };
     const step = d => { show(at + d, d); if (!present.disabled) present.focus({ preventScroll: true }); };

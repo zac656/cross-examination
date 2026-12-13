@@ -2,7 +2,7 @@
 
 *The People v. the Categorical Imperative*: a short browser game for revising Nietzsche's critique of Kant in section 187 of *Beyond Good and Evil*.
 
-**Live URL:** _add after the first Vercel deploy_
+**Live URL:** https://cross-examination-nine.vercel.app
 
 ## Run locally
 

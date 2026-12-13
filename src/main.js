@@ -453,12 +453,18 @@ async function playEvidence(node) {
 
   const exhibits = shuffled(node.exhibits); // same order on the retry, so cards don't jump
   for (let attempt = 1; attempt <= maxTries; attempt++) {
-    const prompt = attempt === 1 ? node.prompt : node.retryPrompt ?? node.prompt;
+    // On the retry, keep the round's question after "Try once more…".
+    const prompt = attempt === 1 || !node.retryPrompt
+      ? node.prompt
+      : `${node.retryPrompt} ${node.prompt ?? ''}`.trim();
     if (attempt > 1) await switchScene(node.scene);
     audio.play('rustle');
     const idx = await ui.pickExhibit(
       exhibits.map(id => ({ ...exhibitView(id), disabled: tried.has(id) })),
-      { prompt: interp(prompt ?? '') },
+      {
+        prompt: interp(prompt ?? ''),
+        whisperer: { name: speakerName('nietzsche'), portrait: portraitFor('nietzsche', 'scheming') },
+      },
     );
     const id = exhibits[idx];
     tried.add(id);

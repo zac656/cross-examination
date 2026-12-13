@@ -513,6 +513,13 @@ kbd {
 @keyframes rc-fade { from { opacity: 0; } }
 @keyframes rc-slide { from { transform: translateX(-40px); opacity: 0; } }
 
+/* The question during "Present evidence": Nietzsche whispering, made hard to miss */
+#dialogue.prompting { cursor: default; animation: prompt-glow 1.6s ease-in-out 3; border-top-color: var(--brass); }
+#dialogue.prompting .text { font-size: 27px; font-weight: bold; font-style: normal; color: #fff3c4; }
+#dialogue.prompting .speaker { color: var(--brass); }
+#dialogue.prompting .advance, #dialogue.prompting .back { visibility: hidden; }
+@keyframes prompt-glow { 50% { box-shadow: inset 0 0 0 3px var(--brass), 0 -6px 24px rgba(201, 162, 39, 0.45); } }
+
 #dialogue.done .advance { opacity: 1; animation: nudge 1s infinite; }
 .back {
   align-self: flex-end;
