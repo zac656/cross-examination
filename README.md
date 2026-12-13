@@ -29,6 +29,7 @@ All dialogue, choices, scores, exhibits and verdict thresholds live in `data/scr
 - **Sound effects** (`"sfx"`): `gavel`, `thunk`, `murmur`, `rustle`, `tick`. Many play automatically (evidence, verdict, big meter jumps).
 - **Follow-up chains**: any choice can have a `"followUp": { "lines": [...], "prompt": "...", "choices": [...] }`. After Kant's reply, those questions are asked next. Follow-ups can nest. A choice without one ends the round, so give strong questions follow-ups and let weak ones close the topic.
 - **Spot the slip** (`"type": "slip"`): `"testimony"` is a list of Kant's statements. Mark the one giving-away phrase with `{{double braces}}`. Every other part is clickable too, split at commas, semicolons, colons and dashes, so punctuation decides how fine-grained the decoys are. Scored with `deltaCorrect` / `deltaRetry` / `deltaWrong`; reactions in `onCorrect` / `onWrong` / `onFail`. If the player misses twice, the slip is revealed.
+- **Round title cards**: a node with a `"label"` (e.g. `"Round 2: How does it feel?"`) opens with a title card over the scene; text before the first colon is the small heading. An optional `"cardHint"` adds a line saying what to do.
 - **Glossary**: key terms are underlined automatically when they appear in dialogue. Definitions live in `src/glossary.js`.
 
 ## Deploy

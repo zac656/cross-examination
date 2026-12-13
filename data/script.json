@@ -366,7 +366,8 @@
         ]
       },
       "review": "He needs order to feel safe.",
-      "next": "evidence1"
+      "next": "evidence1",
+      "cardHint": "Find the phrase where the man shows through the rule."
     },
     {
       "id": "evidence1",
@@ -413,7 +414,8 @@
           }
         ]
       },
-      "next": "round4"
+      "next": "round4",
+      "cardHint": "Present the exhibit that exposes the man."
     },
     {
       "id": "round4",
@@ -525,7 +527,8 @@
         ]
       },
       "review": "His own obedience isn’t enough. He needs yours as well.",
-      "next": "evidence2"
+      "next": "evidence2",
+      "cardHint": "Find the phrase where the man shows through the rule."
     },
     {
       "id": "evidence2",
@@ -578,7 +581,8 @@
           "Then we are finished. The law stands, and I shall be in time for my walk."
         ]
       },
-      "next": "closing"
+      "next": "closing",
+      "cardHint": "Present the exhibit that exposes the man."
     },
     {
       "id": "closing",
@@ -609,7 +613,8 @@
           "review": "Kant heard that objection and kept the rule. Ask why."
         }
       ],
-      "next": "jury_return"
+      "next": "jury_return",
+      "cardHint": "One closing. Make it count."
     },
     {
       "id": "jury_return",

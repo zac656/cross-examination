@@ -529,6 +529,10 @@ async function playthrough() {
     const play = players[nodeType(node)];
     if (!play) { ui.fatal(`Script error: node "${id}" has unknown type "${node.type}".`); return false; }
     await enterScene(node);
+    if (node.label) {
+      audio.play('gavel');
+      await ui.roundCard(interp(node.label), interp(node.cardHint ?? ''));
+    }
     id = await play(node);
   }
   return true;

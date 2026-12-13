@@ -40,6 +40,7 @@ const el = {
   text: $('.text'),
   advance: $('.advance'),
   back: $('.back'),
+  roundCard: $('#round-card'),
   title: $('#title-screen'),
   titleForm: $('#title-form'),
   nameInput: $('#name-input'),
@@ -443,6 +444,36 @@ function buildLine(text) {
       span.tabIndex = 0;
     }
     return { span, full: seg.text };
+  });
+}
+
+// ---------- Round title card ----------
+
+/**
+ * Show "Round 2 / How does it feel?" over the scene for a moment.
+ * "Round 2: How does it feel?" splits at the first colon into kicker + title.
+ * Resolves after `ms`, or sooner on Space / Enter / click.
+ */
+export function roundCard(label, hint = '', ms = 2000) {
+  const at = label.indexOf(':');
+  const kicker = at > 0 ? label.slice(0, at).trim() : '';
+  const title = at > 0 ? label.slice(at + 1).trim() : label;
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  el.roundCard.querySelector('.rc-kicker').textContent = kicker;
+  el.roundCard.querySelector('.rc-title').textContent = cap(title);
+  el.roundCard.querySelector('.rc-hint').textContent = hint;
+  el.dialogue.classList.remove('done');
+  el.roundCard.hidden = false;
+  el.roundCard.classList.remove('leaving');
+  return new Promise(resolve => {
+    const done = () => {
+      clearTimeout(timer);
+      advanceHandler = null;
+      el.roundCard.classList.add('leaving');
+      setTimeout(() => { el.roundCard.hidden = true; resolve(); }, 250);
+    };
+    const timer = setTimeout(done, ms);
+    advanceHandler = done;
   });
 }
 
