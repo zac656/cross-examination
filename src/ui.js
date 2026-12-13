@@ -152,7 +152,11 @@ document.addEventListener('keydown', e => {
   // ← re-reads earlier lines, → steps forward again (not inside the slip record, which uses arrows)
   if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.target.closest?.('#testimony')) {
     if (e.key === 'ArrowLeft' && !el.dialogue.hidden) { e.preventDefault(); reviewBack(); return; }
-    if (e.key === 'ArrowRight' && reviewIndex !== null) { e.preventDefault(); reviewForward(); return; }
+    if (e.key === 'ArrowRight' && (reviewIndex !== null || advanceHandler)) {
+      e.preventDefault();
+      if (!e.repeat) advance(); // forward through re-read lines, or on to the next line
+      return;
+    }
   }
   if (pickHandler && /^[1-9]$/.test(e.key)) {
     exitReview();
