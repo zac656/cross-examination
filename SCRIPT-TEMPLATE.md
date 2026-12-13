@@ -99,7 +99,7 @@ _Target: about 150 words._
 
 ## 2. The court opens
 
-_The judge opens The People v. the Categorical Imperative. Exhibit A (the cost-benefit memo) is entered as the trigger for the trial, not as the defendant. Kant is sworn in and states the rule: humanity has dignity, not a price (Groundwork, Ak 4:434–35)._  
+_The judge opens The People v. the Categorical Imperative. Exhibit A (the cost-benefit memo) is entered as the trigger for the trial, not as the defendant. Kant is sworn in and states the rule: humanity has dignity, not a price (Kant, Groundwork, 1785)._  
 _Target: about 80 words._
 
 ### `court_open` · Courtroom (wide shot)
@@ -196,7 +196,10 @@ _Target: about 150 words._
 
 _Kant's face at the start: indignant._
 
-**`round2.line.1`** · KANT  
+**`round2.line.1`** · THE JUDGE  
+→ Counsel will now ask the witness how it feels to hold his law.
+
+**`round2.line.2`** · KANT  
 → Counsel wishes to discuss petty feelings in a court of reason! I would sooner discuss my laundry, or the weather! This is a disgrace!
 
 #### Question 1 — MOTIVE (+6, opens a follow-up)
@@ -428,7 +431,7 @@ _Right phrase: +8 (+4 on the second try); wrong phrase: -3. Two misses reveal th
 
 ## 9. Round 5 (climax): Present evidence
 
-_The right exhibit is the hymn to duty (“Duty! Thou sublime and mighty name…”, Critique of Practical Reason, Ak 5:86): passion where pure reason should be. Kant comes closest to admitting that what deserves respect in him is that he can obey, and others ought to be no different._  
+_The right exhibit is the hymn to duty (“Duty! Thou sublime and mighty name…”, Critique of Practical Reason, 1788): passion where pure reason should be. Kant comes closest to admitting that what deserves respect in him is that he can obey, and others ought to be no different._  
 _Target: about 70 words._
 
 ### `evidence2` · Evidence screen · Round 5: Present evidence

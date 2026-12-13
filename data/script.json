@@ -259,6 +259,10 @@
       "speaker": "kant",
       "expression": "indignant",
       "lines": [
+        {
+          "speaker": "judge",
+          "text": "Counsel will now ask the witness how it feels to hold his law."
+        },
         "Counsel wishes to discuss petty feelings in a court of reason! I would sooner discuss my laundry, or the weather! This is a disgrace!"
       ],
       "choices": [

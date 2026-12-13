@@ -24,7 +24,7 @@ SECTIONS = [
     (["court_open", "exhibit_a", "kant_sworn"], "2. The court opens", 80,
      "The judge opens The People v. the Categorical Imperative. Exhibit A (the cost-benefit memo) is entered as "
      "the trigger for the trial, not as the defendant. Kant is sworn in and states the rule: humanity has dignity, "
-     "not a price (Groundwork, Ak 4:434–35)."),
+     "not a price (Kant, Groundwork, 1785)."),
     (["round1"], "3. Round 1: Why this rule?", 150,
      "Kant gives textbook answers. The motive line draws out his Pietist upbringing (his mother; the Collegium "
      "Fridericianum)."),
@@ -43,7 +43,7 @@ SECTIONS = [
      "Kant explains who must obey. One phrase shows he needs others to obey as he does."),
     (["evidence2"], "9. Round 5 (climax): Present evidence", 70,
      "The right exhibit is the hymn to duty (“Duty! Thou sublime and mighty name…”, Critique of "
-     "Practical Reason, Ak 5:86): passion where pure reason should be. Kant comes closest to admitting that what "
+     "Practical Reason, 1788): passion where pure reason should be. Kant comes closest to admitting that what "
      "deserves respect in him is that he can obey, and others ought to be no different."),
     (["closing", "jury_return"], "10. Closing statement and the jury's return", 100,
      "The player picks one of three closings (no reply: the closing itself is the line). The jury returns."),

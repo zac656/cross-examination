@@ -44,18 +44,18 @@ function pintoMemo() {
     text(92, 94, 'BENEFITS', { size: 12, weight: 'bold' }) +
     rows(114, [[100, 'Savings:'], [178, '180 burn deaths, 180 serious burn injuries,', { size: 12 }]]) +
     rows(130, [[178, '2,100 burned vehicles']]) +
-    rows(150, [[100, 'Unit cost:'], [178, '$200,000 per death*', { fill: C.red, weight: 'bold' }]]) +
+    rows(150, [[100, 'Unit cost:'], [178, '$200,725 per death', { fill: C.red, weight: 'bold' }]]) +
     rows(172, [[178, '$67,000 per injury, $700 per vehicle']]) +
-    rows(192, [[100, 'Total:'], [178, '$49.5 million', { weight: 'bold' }]]) +
+    rows(192, [[100, 'Total:'], [178, '$49.7 million', { weight: 'bold' }]]) +
     text(92, 218, 'COSTS', { size: 12, weight: 'bold' }) +
     rows(236, [[100, 'Sales:'], [178, '11 million cars, 1.5 million light trucks']]) +
     rows(252, [[100, 'Unit cost:'], [178, '$11 per vehicle']]) +
     rows(270, [[100, 'Total:'], [178, '$137 million', { weight: 'bold' }]]) +
     // the red circle around the price of a life
     `<ellipse cx="248" cy="146" rx="80" ry="13" fill="none" stroke="${C.red}" stroke-width="2.5" transform="rotate(-2 248 146)"/>` +
-    text(92, 296, "*NHTSA's 1972 estimate: $200,725 per fatality", { size: 10.5, fill: C.faint, style: 'italic' }) +
+    text(92, 296, "Value per death: NHTSA's 1972 estimate", { size: 10.5, fill: C.faint, style: 'italic' }) +
     text(92, 311, 'Summary of a 1973 internal cost-benefit analysis', { size: 10.5, fill: C.faint, style: 'italic' });
-  return svg(body, 'Cost-benefit memo valuing a human death at $200,000');
+  return svg(body, 'Cost-benefit memo valuing a human death at $200,725');
 }
 
 // ---------- Venn diagram ----------
@@ -101,7 +101,7 @@ function dutyHymn() {
     lines.map((l, i) =>
       text(240, 90 + i * 22, l, { size: i === 0 ? 15.5 : 14.5, anchor: 'middle', style: 'italic', weight: i === 0 ? 'bold' : 'normal' }),
     ).join('') +
-    text(240, 284, 'Kant, Critique of Practical Reason (1788), Ak 5:86', { size: 11, anchor: 'middle', fill: C.faint }) +
+    text(240, 284, 'Kant, Critique of Practical Reason (1788)', { size: 11, anchor: 'middle', fill: C.faint }) +
     text(240, 298, 'tr. T. K. Abbott', { size: 10, anchor: 'middle', fill: C.faint });
   return svg(body, 'Kant’s hymn to duty from the Critique of Practical Reason');
 }

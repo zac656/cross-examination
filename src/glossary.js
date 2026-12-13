@@ -15,7 +15,7 @@ export const GLOSSARY = [
   {
     term: 'Dignity vs price',
     match: ['dignity, not a price', 'dignity, not price', 'dignity'],
-    def: 'Groundwork, Ak 4:434–35: what has a price can be replaced by an equivalent; what is above all price, and admits no equivalent, has dignity. For Kant, rational beings have dignity.',
+    def: 'Kant says some things have a price: you can swap them for something of equal value. People are different. A person has dignity, which nothing can replace or buy. That is why, for Kant, you may never treat someone only as a tool.',
   },
   {
     term: 'Pietism',
