@@ -254,6 +254,7 @@ async function sayAll(lines, defaultSpeaker, band = currentBand()) {
     const isObj = typeof line === 'object' && line !== null;
     const speaker = isObj ? line.speaker ?? defaultSpeaker : defaultSpeaker;
     const text = isObj ? line.text : line;
+    if (isObj && line.highlight === 'meter') ui.pulseMeter();
     if (isObj && line.aside) { // a whisper from Nietzsche, outside a question round
       await aside(text, line.expression ?? 'intense');
       continue;
@@ -285,7 +286,9 @@ const reactionFor = tag => ({ motive: 'pleased', logic: 'groan' })[tag] ?? 'inte
 // ---------- Node players ----------
 
 async function playDialogue(node) {
-  await sayAll(node.lines, node.speaker);
+  // A node can set its own "bands" (e.g. a meter check early on, when scores are still small).
+  const band = node.bands ? bandFor(state.meter, node.bands) : currentBand();
+  await sayAll(node.lines, node.speaker, band);
   return node.next;
 }
 

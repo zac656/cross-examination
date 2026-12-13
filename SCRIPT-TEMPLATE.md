@@ -190,6 +190,17 @@ _Kant's face at the start: lecturing._
 **`round1.q2.note`** · NIETZSCHE'S NOTE _(shown on the end-screen transcript)_  
 → You asked about the test, he enjoyed answering an easy question.
 
+### `meter_check1` · Witness stand (close-up)
+
+**`meter_check1.line.low.1`** · NIETZSCHE _(if the player has probed little so far: meter under 8; whispering, the meter glows, face: groan)_  
+→ Glance at the meter, {name}. It has barely moved. Arguments don't fill it; the man does.
+
+**`meter_check1.line.mid.1`** · NIETZSCHE _(if the player has probed fairly well: meter 8–11; whispering, the meter glows)_  
+→ Check the meter. It's climbing, but you let him slip back into theory.
+
+**`meter_check1.line.high.1`** · NIETZSCHE _(if the player has probed well: meter 12+; whispering, the meter glows, face: pleased)_  
+→ Look at the meter climb. That's the man showing through. Keep pulling.
+
 ## 4. Round 2: How does it feel?
 
 _What holding the rule feels like. The clockwork daily walk (the neighbours-set-their-clocks story is a legend: Kant can boast about it, but don't state it as fact). A morality that calms its creator._  
@@ -326,6 +337,17 @@ _The player picks an exhibit. Right answer: **Venn diagram: What Reason Commands
 **`evidence1.fail.line.1`** · THE JUDGE  
 → We shall move on, counsel. The easel is only borrowed.
 
+### `meter_check2` · Witness stand (close-up)
+
+**`meter_check2.line.low.1`** · NIETZSCHE _(if the player has probed little so far: meter under 25; whispering, the meter glows, face: groan)_  
+→ The meter is still low. Stop debating his law and ask about him.
+
+**`meter_check2.line.mid.1`** · NIETZSCHE _(if the player has probed fairly well: meter 25–39; whispering, the meter glows)_  
+→ Check the meter: he's cracking. Now ask whose reason this really is.
+
+**`meter_check2.line.high.1`** · NIETZSCHE _(if the player has probed well: meter 40+; whispering, the meter glows, face: pleased)_  
+→ Look at that meter! He's nearly showing himself. Don't let up now.
+
 ## 7. Round 4: Whose reason?
 
 _“Who must obey this law?” “Everyone.” “Who gives it?” “Reason.” “Whose reason?”_  
@@ -441,9 +463,6 @@ _Target: about 70 words._
 
 _The player picks an exhibit. Right answer: **"Duty! Thou sublime and mighty name" (Critique of Practical Reason)** (+20; +10 on the second try; -5 for a wrong one)._
 
-**`evidence2.line.1`** · NIETZSCHE  
-→ This is our last exhibit, {name}. He says duty needs no passion. Show them what he wrote about it.
-
 #### If the player presents the right exhibit
 
 **`evidence2.correct.line.high.1`** · KANT _(if the player has probed well: meter 60+; face: furious)_  
@@ -527,7 +546,7 @@ _Each exhibit's caption shows on its card and under it on the easel. The note is
 ### `exhibit.duty_hymn` · "Duty! Thou sublime and mighty name" (Critique of Practical Reason) (MOTIVE)
 
 **`exhibit.duty_hymn.caption`** · CAPTION  
-→ Kant breaks off his argument to address Duty in person.
+→ Kant stops arguing and writes a passionate hymn to Duty. That's feeling, not pure reason.
 
 **`exhibit.duty_hymn.note`** · NIETZSCHE'S NOTE  
 → Nobody deduces a hymn. He felt this.
@@ -564,10 +583,10 @@ _The foreperson unfolds the paper, then reads the speech for the tier the player
 **`verdicts.confession.2`** · FOREPERSON  
 → His universal law justifies his own need for obedience and control. It shows us his psychology, and he presented it as objective truth.
 
-#### Tier: A Symptom (meter 55+)
+#### Tier: A Half-Confession (meter 55+)
 
 **`verdicts.symptom.1`** · FOREPERSON  
-→ We find it to be A Symptom. Now and then we saw the man behind the law, usually when he got angry.
+→ We find it to be A Half-Confession. Now and then we saw the man behind the law, usually when he got angry.
 
 **`verdicts.symptom.2`** · FOREPERSON  
 → Kant never admitted his motive, but it showed. His universal law reflects his own wish to obey rules and have others obey them.

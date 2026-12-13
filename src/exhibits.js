@@ -82,28 +82,26 @@ function venn() {
 // ---------- The hymn to duty ----------
 // Critique of Practical Reason, Ak 5:86, in T. K. Abbott's public-domain translation.
 function dutyHymn() {
+  // The most telling phrases only, word for word from Abbott's translation.
   const lines = [
-    'Duty! Thou sublime and mighty name',
-    'that dost embrace nothing charming',
-    'or insinuating, but requirest',
-    'submission, and yet seekest not to',
-    'move the will by threatening aught',
-    'that would arouse natural aversion',
-    'or terror, but merely holdest forth',
-    'a law…',
+    ['Duty!', { size: 34, weight: 'bold', style: 'normal' }],
+    ['Thou sublime and mighty name…', { size: 19 }],
+    ['…requirest submission…', { size: 21, weight: 'bold', fill: C.red }],
+    ['…a law before which', { size: 19 }],
+    ['all inclinations are dumb…', { size: 19 }],
+    ['…what origin is there', { size: 19 }],
+    ['worthy of thee?', { size: 19 }],
   ];
+  const ys = [88, 122, 158, 194, 218, 252, 276];
   const body =
     sheet(60, 14, 360, 312, '#F6ECD2') +
-    `<rect x="76" y="30" width="328" height="280" fill="none" stroke="${C.brass}" stroke-width="2"/>` +
-    `<rect x="82" y="36" width="316" height="268" fill="none" stroke="${C.brass}" stroke-width="0.8"/>` +
+    `<rect x="76" y="30" width="328" height="268" fill="none" stroke="${C.brass}" stroke-width="2"/>` +
+    `<rect x="82" y="36" width="316" height="256" fill="none" stroke="${C.brass}" stroke-width="0.8"/>` +
     // flourish
-    `<path d="M200 56 q20 -12 40 0 q20 12 40 0" fill="none" stroke="${C.brass}" stroke-width="1.5"/>` +
-    lines.map((l, i) =>
-      text(240, 90 + i * 22, l, { size: i === 0 ? 15.5 : 14.5, anchor: 'middle', style: 'italic', weight: i === 0 ? 'bold' : 'normal' }),
-    ).join('') +
-    text(240, 284, 'Kant, Critique of Practical Reason (1788)', { size: 11, anchor: 'middle', fill: C.faint }) +
-    text(240, 298, 'tr. T. K. Abbott', { size: 10, anchor: 'middle', fill: C.faint });
-  return svg(body, 'Kant’s hymn to duty from the Critique of Practical Reason');
+    `<path d="M200 50 q20 -12 40 0 q20 12 40 0" fill="none" stroke="${C.brass}" stroke-width="1.5"/>` +
+    lines.map(([l, o], i) => text(240, ys[i], l, { anchor: 'middle', style: 'italic', ...o })).join('') +
+    text(240, 318, 'Kant, Critique of Practical Reason (1788), tr. T. K. Abbott', { size: 10.5, anchor: 'middle', fill: C.faint });
+  return svg(body, 'Kant’s hymn to duty: “Duty! Thou sublime and mighty name… requirest submission… a law before which all inclinations are dumb… what origin is there worthy of thee?”');
 }
 
 // ---------- Decoy: the murderer at the door ----------

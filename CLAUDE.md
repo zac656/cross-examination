@@ -115,7 +115,7 @@ The beats below are locked. Zac writes the actual lines.
 | Tier | Threshold (tune later) | Meaning |
 |------|-----------|---------|
 | **A Confession** | ≥ 80 | Rule exposed as Kant's need to obey and be obeyed. §187 fully landed. |
-| **A Symptom** | 55–79 | Motive caught in places; he re-masked. |
+| **A Half-Confession** | 55–79 | Motive caught in places; he re-masked. |
 | **An Error** | 30–54 | Player mostly attacked the logic. The rule may be flawed, but nobody learned why Kant needed it. |
 | **Universal Law** | < 30 | The rule stands. So does the player, obediently. |
 
@@ -139,7 +139,7 @@ Proposed `data/script.json` shape (adjust if a cleaner one emerges, but keep it 
 {
   "meta": { "title": "Cross-Examination", "tiers": [
     { "id": "confession", "name": "A Confession", "min": 80 },
-    { "id": "symptom", "name": "A Symptom", "min": 55 },
+    { "id": "symptom", "name": "A Half-Confession", "min": 55 },
     { "id": "error", "name": "An Error", "min": 30 },
     { "id": "law", "name": "Universal Law", "min": 0 }
   ]},

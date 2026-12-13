@@ -25,7 +25,7 @@ const el = {
   stamp: $('.stamp'),
   picker: $('#exhibit-picker'),
   pickerPrompt: $('.picker-prompt'),
-  pickerCards: $('.picker-cards'),
+  picker: $('#exhibit-picker'),
   testimony: $('#testimony'),
   recordTitle: $('.record-title'),
   recordPrompt: $('.record-prompt'),
@@ -66,6 +66,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 // Exactly one of these is active at a time.
 let advanceHandler = null; // dialogue: complete line, then advance
 let pickHandler = null;    // choices / exhibits: index -> pick
+let carouselNav = null;    // exhibit browser: step(-1 | +1)
 
 // ---------- Settings ----------
 
@@ -143,6 +144,11 @@ document.addEventListener('keydown', e => {
   }
   if (settingsOpen()) return;
   if (e.target === el.nameInput) return;
+  if (carouselNav && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+    e.preventDefault();
+    carouselNav(e.key === 'ArrowLeft' ? -1 : 1);
+    return;
+  }
   // ← re-reads earlier lines, → steps forward again (not inside the slip record, which uses arrows)
   if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.target.closest?.('#testimony')) {
     if (e.key === 'ArrowLeft' && !el.dialogue.hidden) { e.preventDefault(); reviewBack(); return; }
@@ -365,58 +371,58 @@ export function exhibitReaction(correct, stampText) {
 export function pickExhibit(cards, { prompt = '' } = {}) {
   advanceHandler = null;
   hideChoices();
-  el.dialogue.classList.add('dim');
-  el.dialogue.classList.remove('done');
+  el.dialogue.hidden = true; // give the exhibit the whole screen
   el.pickerPrompt.textContent = prompt;
+  const q = s => el.picker.querySelector(s);
+  const board = q('.car-board');
+  const present = q('.car-present');
+  let at = Math.max(0, cards.findIndex(c => !c.disabled));
+
+  const show = (i, dir = 0) => {
+    at = (i + cards.length) % cards.length;
+    const card = cards[at];
+    q('.car-art').innerHTML = card.svg;
+    q('.car-title').textContent = card.title;
+    q('.car-caption').textContent = card.caption ?? '';
+    q('.car-count').textContent = `Exhibit ${at + 1} of ${cards.length} · ← → to browse`;
+    board.classList.toggle('tried', !!card.disabled);
+    present.disabled = !!card.disabled;
+    board.classList.remove('from-left', 'from-right');
+    if (dir) { void board.offsetWidth; board.classList.add(dir > 0 ? 'from-right' : 'from-left'); }
+  };
 
   return new Promise(resolve => {
     const pick = i => {
       if (i < 0 || i >= cards.length || cards[i].disabled) return;
       pickHandler = null;
-      el.pickerCards.replaceChildren();
+      carouselNav = null;
+      q('.car-prev').onclick = q('.car-next').onclick = present.onclick = null;
+      el.dialogue.hidden = false;
       resolve(i);
     };
+    const step = d => { show(at + d, d); if (!present.disabled) present.focus({ preventScroll: true }); };
+    q('.car-prev').onclick = e => { e.stopPropagation(); step(-1); };
+    q('.car-next').onclick = e => { e.stopPropagation(); step(1); };
+    present.onclick = e => { e.stopPropagation(); pick(at); };
 
-    el.pickerCards.replaceChildren(...cards.map((card, i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'exhibit-card';
-      b.disabled = !!card.disabled;
-      const thumb = document.createElement('div');
-      thumb.className = 'thumb';
-      thumb.innerHTML = card.svg;
-      const title = document.createElement('span');
-      title.className = 'card-title';
-      const num = document.createElement('span');
-      num.className = 'num';
-      num.textContent = `${i + 1}.`;
-      title.append(num, document.createTextNode(card.title));
-      b.append(thumb, title);
-      if (card.caption) {
-        const cap = document.createElement('span');
-        cap.className = 'card-caption';
-        cap.textContent = card.caption;
-        b.append(cap);
-      }
-      if (card.disabled) {
-        const tried = document.createElement('span');
-        tried.className = 'tried';
-        tried.textContent = 'ALREADY PRESENTED';
-        b.append(tried);
-      }
-      b.addEventListener('click', e => { e.stopPropagation(); pick(i); });
-      return b;
-    }));
-
+    show(at);
     showView('picker');
-    pickHandler = pick;
-    el.pickerCards.querySelector('button:not(:disabled)')?.focus({ preventScroll: true });
+    carouselNav = step;
+    pickHandler = i => { if (i < cards.length) show(i, i > at ? 1 : -1); }; // number keys jump to an exhibit
+    (present.disabled ? q('.car-next') : present).focus({ preventScroll: true });
   });
 }
 
 // ---------- Meter ----------
 
 export function showHud(show) { el.hud.hidden = !show; }
+
+/** Make the meter glow for a moment, e.g. when Nietzsche points at it. */
+export function pulseMeter() {
+  el.meter.classList.remove('pulse');
+  void el.meter.offsetWidth; // restart animation
+  el.meter.classList.add('pulse');
+}
 
 export function setMeter(value, delta = 0) {
   el.meterFill.style.width = `${value}%`;

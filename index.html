@@ -44,9 +44,23 @@
         <p class="easel-caption"></p>
       </div>
 
-      <div id="exhibit-picker" hidden>
+      <!-- Present evidence: one big exhibit at a time, arrows to browse -->
+      <div id="exhibit-picker" hidden role="group" aria-label="Exhibits">
         <p class="picker-prompt"></p>
-        <div class="picker-cards" role="group" aria-label="Exhibits"></div>
+        <div class="carousel">
+          <button class="car-prev" type="button" aria-label="Previous exhibit">&#8249;</button>
+          <div class="car-board">
+            <div class="car-art"></div>
+            <span class="car-tried">Already presented</span>
+          </div>
+          <button class="car-next" type="button" aria-label="Next exhibit">&#8250;</button>
+        </div>
+        <div class="car-info">
+          <p class="car-count" aria-live="polite"></p>
+          <h3 class="car-title"></h3>
+          <p class="car-caption"></p>
+          <button class="car-present" type="button">Present this exhibit <kbd>Enter</kbd></button>
+        </div>
       </div>
 
       <!-- Spot the slip: Kant's testimony as a court record -->

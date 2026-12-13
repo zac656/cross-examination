@@ -25,7 +25,7 @@ SECTIONS = [
      "The judge opens The People v. the Categorical Imperative. Exhibit A (the cost-benefit memo) is entered as "
      "the trigger for the trial, not as the defendant. Kant is sworn in and states the rule: humanity has dignity, "
      "not a price (Kant, Groundwork, 1785)."),
-    (["round1"], "3. Round 1: Why this rule?", 150,
+    (["round1", "meter_check1"], "3. Round 1: Why this rule?", 150,
      "Kant gives textbook answers. The motive line draws out his Pietist upbringing (his mother; the Collegium "
      "Fridericianum)."),
     (["round2"], "4. Round 2: How does it feel?", 150,
@@ -33,7 +33,7 @@ SECTIONS = [
      "legend: Kant can boast about it, but don't state it as fact). A morality that calms its creator."),
     (["slip1"], "5. Spot the slip: his day", 70,
      "Kant describes his routine. One phrase gives away the feeling behind the rule."),
-    (["evidence1"], "6. Round 3: Present evidence", 50,
+    (["evidence1", "meter_check2"], "6. Round 3: Present evidence", 50,
      "The right exhibit is the Venn diagram (What Reason Commands / What Kant Prefers, almost identical). "
      "Kant's composure cracks."),
     (["round4"], "7. Round 4: Whose reason?", 140,
@@ -98,12 +98,13 @@ def who_of(line, default):
     return name.upper(), sp
 
 
-def line_slots(prefix, lines, default_speaker):
+def line_slots(prefix, lines, default_speaker, bands=None):
     """Plain list of lines, or a {low, mid, high, any} set of variants."""
     if not lines:
         return
     if isinstance(lines, dict):
-        mid, high = script["meta"]["bands"]["mid"], script["meta"]["bands"]["high"]
+        b = bands or script["meta"]["bands"]
+        mid, high = b["mid"], b["high"]
         for band in ["low", "mid", "high", "any"]:
             if band not in lines:
                 continue
@@ -126,6 +127,8 @@ def face_note(line):
     bits = []
     if line.get("aside"):
         bits.append("whispering")
+    if line.get("highlight") == "meter":
+        bits.append("the meter glows")
     if line.get("expression"):
         bits.append(f"face: {line['expression']}")
     if line.get("sfx"):
@@ -259,7 +262,7 @@ for ids, title, target, purpose in SECTIONS:
             w(f"_Right phrase: {n['deltaCorrect']:+d} ({n.get('deltaRetry', 0):+d} on the second try); "
               f"wrong phrase: {n['deltaWrong']:+d}. Two misses reveal the slip._")
             w("")
-        line_slots(f"{nid}.line", n.get("lines"), sp)
+        line_slots(f"{nid}.line", n.get("lines"), sp, n.get("bands"))
         if kind == "choice":
             choice_block(n, f"{nid}.q", n["choices"], n.get("replySpeaker", sp), 0)
         elif kind == "slip":

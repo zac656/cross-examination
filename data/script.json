@@ -11,7 +11,7 @@
       },
       {
         "id": "symptom",
-        "name": "A Symptom",
+        "name": "A Half-Confession",
         "min": 55
       },
       {
@@ -73,7 +73,7 @@
     },
     "duty_hymn": {
       "title": "\"Duty! Thou sublime and mighty name\" (Critique of Practical Reason)",
-      "caption": "Kant breaks off his argument to address Duty in person.",
+      "caption": "Kant stops arguing and writes a passionate hymn to Duty. That's feeling, not pure reason.",
       "tag": "motive",
       "review": "Nobody deduces a hymn. He felt this."
     },
@@ -256,6 +256,44 @@
           "review": "You asked about the test, he enjoyed answering an easy question."
         }
       ],
+      "next": "meter_check1"
+    },
+    {
+      "id": "meter_check1",
+      "scene": "stand",
+      "speaker": "nietzsche",
+      "bands": {
+        "mid": 8,
+        "high": 12
+      },
+      "lines": {
+        "low": [
+          {
+            "speaker": "nietzsche",
+            "aside": true,
+            "highlight": "meter",
+            "text": "Glance at the meter, {name}. It has barely moved. Arguments don't fill it; the man does.",
+            "expression": "groan"
+          }
+        ],
+        "mid": [
+          {
+            "speaker": "nietzsche",
+            "aside": true,
+            "highlight": "meter",
+            "text": "Check the meter. It's climbing, but you let him slip back into theory."
+          }
+        ],
+        "high": [
+          {
+            "speaker": "nietzsche",
+            "aside": true,
+            "highlight": "meter",
+            "text": "Look at the meter climb. That's the man showing through. Keep pulling.",
+            "expression": "pleased"
+          }
+        ]
+      },
       "next": "round2"
     },
     {
@@ -384,7 +422,7 @@
       "lines": [
         "He says his own tastes have no say in the law. Show the jury how well his reason and his tastes get on."
       ],
-      "prompt": "Present an exhibit.",
+      "prompt": "Which exhibit shows his reason agreeing with his own tastes?",
       "retryPrompt": "Try once more, for reduced credit.",
       "exhibits": [
         "venn",
@@ -420,8 +458,46 @@
           }
         ]
       },
-      "next": "round4",
+      "next": "meter_check2",
       "cardHint": "Present the exhibit that exposes the man."
+    },
+    {
+      "id": "meter_check2",
+      "scene": "stand",
+      "speaker": "nietzsche",
+      "bands": {
+        "mid": 25,
+        "high": 40
+      },
+      "lines": {
+        "low": [
+          {
+            "speaker": "nietzsche",
+            "aside": true,
+            "highlight": "meter",
+            "text": "The meter is still low. Stop debating his law and ask about him.",
+            "expression": "groan"
+          }
+        ],
+        "mid": [
+          {
+            "speaker": "nietzsche",
+            "aside": true,
+            "highlight": "meter",
+            "text": "Check the meter: he's cracking. Now ask whose reason this really is."
+          }
+        ],
+        "high": [
+          {
+            "speaker": "nietzsche",
+            "aside": true,
+            "highlight": "meter",
+            "text": "Look at that meter! He's nearly showing himself. Don't let up now.",
+            "expression": "pleased"
+          }
+        ]
+      },
+      "next": "round4"
     },
     {
       "id": "round4",
@@ -542,10 +618,8 @@
       "type": "evidence",
       "scene": "evidence",
       "speaker": "nietzsche",
-      "lines": [
-        "This is our last exhibit, {name}. He says duty needs no passion. Show them what he wrote about it."
-      ],
-      "prompt": "Present an exhibit.",
+      "lines": [],
+      "prompt": "Which exhibit shows feeling where there should only be reason?",
       "retryPrompt": "Try once more, for reduced credit.",
       "exhibits": [
         "duty_hymn",
@@ -645,7 +719,7 @@
       "His universal law justifies his own need for obedience and control. It shows us his psychology, and he presented it as objective truth."
     ],
     "symptom": [
-      "We find it to be A Symptom. Now and then we saw the man behind the law, usually when he got angry.",
+      "We find it to be A Half-Confession. Now and then we saw the man behind the law, usually when he got angry.",
       "Kant never admitted his motive, but it showed. His universal law reflects his own wish to obey rules and have others obey them."
     ],
     "error": [
