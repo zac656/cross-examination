@@ -92,6 +92,20 @@ kbd {
 }
 #controls button:hover { background: rgba(255, 255, 255, 0.2); }
 #sound-toggle[aria-pressed="true"] { border-color: var(--brass); color: #ffe9a8; }
+#controls #manual-open { border-color: var(--brass); color: #ffe9a8; font-weight: bold; }
+#controls #manual-open.pulse { animation: manual-pulse 0.9s ease-in-out 4; }
+@keyframes manual-pulse { 50% { background: var(--brass); color: #2a2116; box-shadow: 0 0 14px var(--brass); } }
+
+/* ---------- How to play ---------- */
+.manual-card { max-width: 760px; line-height: 1.5; }
+.manual-card h3 { margin: 20px 0 6px; color: var(--wood); }
+.manual-card p, .manual-card ul { margin: 0 0 8px; }
+.manual-card li { margin-bottom: 4px; }
+.manual-keys { border-collapse: collapse; width: 100%; margin-bottom: 8px; }
+.manual-keys th, .manual-keys td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid #ddd2bf; }
+.manual-keys th { font-weight: normal; white-space: nowrap; }
+.term-sample { text-decoration: underline dotted var(--brass) 2px; text-underline-offset: 3px; }
+#manual-close { margin-top: 14px; }
 
 .meter { display: flex; align-items: center; gap: 12px; position: relative; }
 .meter.pulse .meter-track { animation: meter-pulse 0.7s ease-in-out 3; }
@@ -561,6 +575,24 @@ kbd {
 @keyframes nudge { 50% { transform: translateX(3px); } }
 
 /* ---------- Glossary terms ---------- */
+/* One-time tip the first time an underlined term appears */
+#dialogue.tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: -34px;
+  left: 20px;
+  padding: 5px 12px;
+  border-radius: 6px 6px 0 0;
+  background: var(--brass);
+  color: #2a2116;
+  font-size: 16px;
+  font-weight: bold;
+  animation: tip-bob 1.2s ease-in-out 3;
+}
+@keyframes tip-bob { 50% { transform: translateY(-3px); } }
+#dialogue.tip .term { animation: term-pulse 1s ease-in-out 3; }
+@keyframes term-pulse { 50% { background: rgba(201, 162, 39, 0.35); } }
+
 .term {
   text-decoration: underline;
   text-decoration-style: dotted;

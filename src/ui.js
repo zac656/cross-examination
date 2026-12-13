@@ -92,7 +92,43 @@ for (const r of document.querySelectorAll('input[name="speed"], input[name="titl
 
 let focusBeforeSettings = null;
 
-function settingsOpen() { return !el.settings.hidden; }
+function settingsOpen() { return !el.settings.hidden || manualOpen(); }
+
+// ---------- How to play ----------
+
+const manualEl = document.getElementById('manual');
+const manualOpenBtn = document.getElementById('manual-open');
+let focusBeforeManual = null;
+function manualOpen() { return !manualEl.hidden; }
+function openManual() {
+  if (manualOpen()) return;
+  focusBeforeManual = document.activeElement;
+  manualOpenBtn.classList.remove('pulse');
+  manualEl.hidden = false;
+  manualEl.querySelector('.card').scrollTop = 0;
+  document.getElementById('manual-close').focus({ preventScroll: true });
+}
+function closeManual() {
+  if (!manualOpen()) return;
+  manualEl.hidden = true;
+  focusBeforeManual?.focus?.({ preventScroll: true });
+}
+manualOpenBtn.addEventListener('click', e => { e.stopPropagation(); openManual(); });
+document.getElementById('manual-close').addEventListener('click', closeManual);
+manualEl.addEventListener('click', e => { if (e.target === manualEl) closeManual(); });
+
+/** Fill the manual's verdict list from the script's tiers. */
+export function setManualTiers(tiers) {
+  const sorted = [...tiers].sort((a, b) => b.min - a.min);
+  manualEl.querySelector('.manual-tiers').replaceChildren(...sorted.map((t, i) => {
+    const li = document.createElement('li');
+    const b = document.createElement('strong');
+    b.textContent = t.name;
+    const range = t.min > 0 ? `${t.min} or more` : `below ${sorted[i - 1]?.min ?? ''}`;
+    li.append(b, document.createTextNode(` (${range})`));
+    return li;
+  }));
+}
 
 function openSettings() {
   if (settingsOpen()) return;
@@ -102,7 +138,7 @@ function openSettings() {
 }
 
 function closeSettings() {
-  if (!settingsOpen()) return;
+  if (el.settings.hidden) return;
   el.settings.hidden = true;
   focusBeforeSettings?.focus?.({ preventScroll: true });
 }
@@ -139,7 +175,9 @@ function advance() {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     e.preventDefault();
-    settingsOpen() ? closeSettings() : openSettings();
+    if (manualOpen()) closeManual();
+    else if (!el.settings.hidden) closeSettings();
+    else openSettings();
     return;
   }
   if (settingsOpen()) return;
@@ -502,6 +540,8 @@ export function roundCard(label, hint = '', ms = 2000) {
 // ---------- Re-reading earlier lines (back arrow) ----------
 // Read-only: going back never undoes a choice or changes the meter.
 
+let termTipShown = false; // the "hover over underlined words" tip, shown once per visit
+let rulesTipShown = false; // the "How to play" pointer, on the very first line
 let history = [];        // every line shown this playthrough
 let reviewIndex = null;  // index into history while re-reading, else null
 let finishTyping = null; // completes the line currently typing out
@@ -579,6 +619,18 @@ export function say({ speaker = '', name = '', text = '', aside = false, portrai
 
   const parts = buildLine(text);
   el.text.replaceChildren(...parts.map(p => p.span));
+  // One-time tips: first the rules, then (on the first underlined word) the glossary.
+  el.dialogue.classList.remove('tip');
+  if (!rulesTipShown) {
+    rulesTipShown = true;
+    el.dialogue.dataset.tip = 'New here? Click “How to play” at the top right for the full rules.';
+    el.dialogue.classList.add('tip');
+    manualOpenBtn.classList.add('pulse');
+  } else if (!termTipShown && parts.some(p => p.span.classList.contains('term'))) {
+    termTipShown = true;
+    el.dialogue.dataset.tip = 'Tip: hover over (or Tab to) words with a gold dotted underline to see what they mean.';
+    el.dialogue.classList.add('tip');
+  }
   const total = text.length;
   const charMs = SPEED_MS[settings.textSpeed] ?? 20;
 
@@ -622,6 +674,8 @@ export function say({ speaker = '', name = '', text = '', aside = false, portrai
       if (!done) { finish(); return; }
       advanceHandler = null;
       hideTooltip();
+      el.dialogue.classList.remove('tip');
+      manualOpenBtn.classList.remove('pulse');
       resolve();
     };
   });

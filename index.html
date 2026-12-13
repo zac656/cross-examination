@@ -28,6 +28,7 @@
       </div>
       <div id="controls">
         <button id="sound-toggle" type="button" aria-pressed="false">Sound: off</button>
+        <button id="manual-open" type="button">How to play</button>
         <button id="settings-open" type="button">Settings <kbd>Esc</kbd></button>
       </div>
     </header>
@@ -139,6 +140,59 @@
         <label class="setting check"><input type="checkbox" id="settings-sound"> Sound effects</label>
         <p class="small">Click or press <kbd>Space</kbd> mid-line to show the whole line at once.</p>
         <button id="settings-close" type="button">Close <kbd>Esc</kbd></button>
+      </div>
+    </section>
+
+    <!-- How to play (button in the top bar) -->
+    <section id="manual" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="manual-title">
+      <div class="card wide manual-card">
+        <h2 id="manual-title">How to play</h2>
+
+        <h3>The case</h3>
+        <p>Immanuel Kant is on the witness stand defending his moral law: human beings have <em>dignity</em>, not a price, so no one may be treated merely as a tool. You are Friedrich Nietzsche&rsquo;s junior counsel, cross-examining him.</p>
+
+        <h3>Your goal</h3>
+        <p><strong>Expose the man behind the rule, not a flaw in the argument.</strong> Nietzsche thinks every morality shows the feelings of the person who made it (section 187 of his book, <em>Beyond Good and Evil</em>). So don&rsquo;t try to prove Kant&rsquo;s law wrong; find what it reveals about Kant: his upbringing, his temperament, his need to obey and to be obeyed. A refuted rule can still be believed; you win by showing why he needs it.</p>
+
+        <h3>The Motive Exposed meter</h3>
+        <p>The bar at the top of the screen, from 0 to 100. It rises when Kant gives himself away. As it climbs he gets irritated, then indignant, then furious, and eventually his wig slips. Your final score decides the verdict.</p>
+        <ul>
+          <li><strong>Motive questions</strong> (about the man) fill it most.</li>
+          <li><strong>Logic questions</strong> (about the argument) add only a little. They are good philosophy, but Kant enjoys answering them.</li>
+          <li><strong>Wrong picks</strong> in the slip and evidence rounds take a few points away.</li>
+        </ul>
+
+        <h3>The rounds</h3>
+        <p>Each round opens with a title card. There are four kinds:</p>
+        <ul>
+          <li><strong>Questioning.</strong> Choose one question for Kant (the order is shuffled each time). A good question can open a <em>follow-up</em> so you can press him further. Nietzsche whispers his reaction from the gallery.</li>
+          <li><strong>Spot the slip.</strong> Kant&rsquo;s testimony appears as a court record. Click the phrase where a feeling slips out from behind the reasoning. You get two tries; the second earns less, and after two misses the slip is shown to you.</li>
+          <li><strong>Present evidence.</strong> Browse the exhibits one at a time with the arrows, then press <em>Present this exhibit</em> on the one that exposes the man. Nietzsche whispers the question you&rsquo;re answering at the bottom of the screen. Two tries; the second earns less.</li>
+          <li><strong>Closing statement.</strong> Choose your final argument. The one that best states Nietzsche&rsquo;s point scores most.</li>
+        </ul>
+
+        <h3>The verdict</h3>
+        <p>The jury&rsquo;s verdict depends on your final meter:</p>
+        <ul class="manual-tiers"></ul>
+        <p>Every verdict explains Nietzsche&rsquo;s critique in plain words. Afterwards the <strong>transcript</strong> lists every question you asked, tagged MOTIVE or LOGIC, with Nietzsche&rsquo;s note on each. It&rsquo;s a good revision sheet.</p>
+
+        <h3>Underlined words</h3>
+        <p>Words with a <span class="term-sample">gold dotted underline</span> are key terms. Hover over them (or Tab to them) for a short definition.</p>
+
+        <h3>Controls</h3>
+        <table class="manual-keys">
+          <tr><th><kbd>Space</kbd> <kbd>Enter</kbd> <kbd>&rarr;</kbd> or <em>Next</em></th><td>Continue. Pressed while a line is typing, it shows the whole line.</td></tr>
+          <tr><th><kbd>&larr;</kbd> or <em>Back</em></th><td>Re-read earlier lines. This never undoes a choice.</td></tr>
+          <tr><th><kbd>1</kbd>&ndash;<kbd>4</kbd></th><td>Pick a question (or jump to an exhibit).</td></tr>
+          <tr><th><kbd>&larr;</kbd> <kbd>&rarr;</kbd> while browsing exhibits</th><td>Previous / next exhibit.</td></tr>
+          <tr><th><kbd>Tab</kbd></th><td>Move between buttons and underlined words.</td></tr>
+          <tr><th><kbd>Esc</kbd></th><td>Settings: text speed and sound (sound starts off).</td></tr>
+        </table>
+
+        <h3>If you refresh</h3>
+        <p>The game remembers where you were. The title screen offers to resume from the start of the round you were in.</p>
+
+        <button id="manual-close" type="button">Back to the trial <kbd>Esc</kbd></button>
       </div>
     </section>
 

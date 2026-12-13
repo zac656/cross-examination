@@ -606,6 +606,7 @@ async function main() {
   ui.showProblems(problems);
   if (problems.length) console.warn('script.json problems:', problems);
   ui.setLoadStatus('');
+  ui.setManualTiers(script.meta.tiers);
 
   // The courtroom sits behind the title card.
   view.scene = 'court';
